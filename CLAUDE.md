@@ -9,6 +9,7 @@ Single-page static site (`index.html`), built from the user's weekly one-hour iT
 - Lessons can have `notes: [[spanish, english]]` (things the tutor writes down in class, with audio).
 - `REPEAT` ([spanish, english]) is the Repeat list at the top of Practice: phrases the user names to say aloud over and over; each has play and a loop button (plays, pauses about as long as the phrase, plays again). Recorded by generate_audio.py.
 - `class-notes/<date>.txt`: the tutor's class chat, pasted by the user and held for that date's lesson entry; turn it into `notes` when the lesson is added.
+- Notes page (`#notes`): the user's free-form notes, saved in that browser's localStorage (`es.notes`, newest first; not shared between devices). Claude can't read them: the user taps Copy all and pastes them into the chat, and Claude works them into the right sections (lesson notes, words, Repeat, etc.).
 - Lessons can have `homework: { title, url, tasks: [...] }` (title and url optional); tasks are checkboxes saved in `es.homework`.
 - `REMINDER` is the homework banner at the top of every page: `tasks: [{ t, url? }]`, checkboxes saved in `es.homework` as `due:<index>` (append new tasks rather than reorder, or saved checks shift). Hidden when `tasks` is empty.
 - Lessons can have `corrections: [[what I said, correct version, short note]]`; only the correct version is shown (with audio). The user wants only what's right: never show the wrong form, and notes state the rule without mentioning the mistake.

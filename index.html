@@ -221,6 +221,7 @@
     width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border);
     display: grid; place-items: center; color: transparent; transition: all .15s;
   }
+  .habit .check { flex: none; }
   .check:hover { border-color: var(--ok); color: var(--ok); }
   .check[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--surface); }
   .check svg { width: 16px; height: 16px; }
@@ -392,6 +393,13 @@
   .repeat .es { font-weight: 600; }
   .repeat .en { color: var(--muted); font-size: 14px; }
   .repeat .icon-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .n-form { padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .n-form textarea { width: 100%; border: 0; outline: 0; resize: vertical; background: none; color: var(--text); font: inherit; font-size: 16px; line-height: 1.45; }
+  .n-form .btn { align-self: flex-end; }
+  .n-list { list-style: none; }
+  .n-list li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--border); }
+  .n-list li > div { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .n-list small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; white-space: normal; }
   .quote { font-family: Fraunces, Georgia, serif; font-size: 20px; line-height: 1.35; margin-top: 4px; }
   .quote small { display: block; font-family: Inter, sans-serif; font-size: 14px; color: var(--muted); margin-top: 4px; }
   .channels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -479,6 +487,9 @@
       <a class="tab" href="#reading" data-tab="reading">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5V5.5Z"/><path d="M12 6v13.5"/></svg>
         Reading</a>
+      <a class="tab" href="#notes" data-tab="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        Notes</a>
       <a class="tab" href="#practice" data-tab="practice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
         Practice</a>
@@ -565,6 +576,15 @@
   <section class="view" id="view-reading" hidden>
     <div class="view-head"><h1>Reading</h1></div>
     <div id="r-list"></div>
+  </section>
+
+  <section class="view" id="view-notes" hidden>
+    <div class="view-head"><h1>Notes</h1><button class="btn" data-notes="copy" id="nt-copy">Copy all</button></div>
+    <form class="panel n-form" id="nt-form">
+      <textarea id="nt-text" rows="3" placeholder="Note"></textarea>
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <ul class="n-list" id="nt-list"></ul>
   </section>
 
   <!-- Practice -->
@@ -1592,7 +1612,7 @@ function speak(text, onEnd, fromLoop) {
 const sayBtn = (text, label = 'Listen') => `<button class="icon-btn" data-say="${esc(text)}" aria-label="${label}">${ICON.speak}</button>`;
 
 /* ── Routing ── */
-const TABS = ['lessons', 'vocab', 'natural', 'verbs', 'cards', 'book', 'quiz', 'grammar', 'reading', 'practice'];
+const TABS = ['lessons', 'vocab', 'natural', 'verbs', 'cards', 'book', 'quiz', 'grammar', 'reading', 'notes', 'practice'];
 let current = null;
 function go(tab) {
   if (!TABS.includes(tab)) tab = 'lessons';
@@ -1704,6 +1724,27 @@ function renderVocab() {
     return !q || fold(w.es).includes(q) || fold(w.en).includes(q);
   });
   $('#v-list').innerHTML = rows.length ? rows.map(vocabRow).join('') : '<li class="empty">No matches</li>';
+}
+// Notes page: free-form notes kept in localStorage (es.notes), newest first; Copy all to paste them to Claude.
+let notes = store.get('es.notes', []);
+function renderNotes() {
+  const h = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  $('#nt-copy').hidden = !notes.length;
+  $('#nt-list').innerHTML = notes.map((n, i) => `<li><div><small>${fmtDate(n.d)}</small>${h(n.t)}</div><button class="icon-btn" data-notes="del" data-i="${i}" aria-label="Delete">×</button></li>`).join('');
+}
+$('#nt-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('#nt-text').value.trim(); if (!t) return;
+  notes.unshift({ d: dayKey(new Date()), t }); store.set('es.notes', notes);
+  $('#nt-text').value = ''; renderNotes();
+});
+function notesAction(d, btn) {
+  if (d.notes === 'del') {
+    if (!confirm('Delete this note?')) return;
+    notes.splice(+d.i, 1); store.set('es.notes', notes); return renderNotes();
+  }
+  const text = notes.map(n => `${n.d}: ${n.t}`).join('\n\n');
+  navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy all', 1500); }).catch(() => {});
 }
 function renderReading() {
   $('#r-list').innerHTML = BOOKS.length ? BOOKS.map(b => {
@@ -1996,6 +2037,7 @@ document.addEventListener('click', e => {
   const d = t.dataset;
   if (d.say !== undefined) { e.stopPropagation(); speak(d.say); return; }
   if (d.loop !== undefined) return toggleLoop(d.loop);
+  if (d.notes) return notesAction(d, t);
   if (d.learn) return toggleLearned(d.learn);
   if (d.book) return toggleBook(d.book);
   if (d.vf) { vFilter = d.vf; renderVocabFilters(); return renderVocab(); }
@@ -2054,6 +2096,7 @@ renderVocab();
 renderBook();
 renderNatural();
 renderReading();
+renderNotes();
 fcBuild();
 quizSetup();
 renderGrammar();
