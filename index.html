@@ -240,6 +240,7 @@
     padding: 28px; text-align: center;
     background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow);
   }
+  .fc-img { width: min(190px, 62%); aspect-ratio: 194 / 198; border-radius: 14px; border: 2px solid var(--text); pointer-events: none; }
   .fc-back { transform: rotateY(180deg); background: var(--surface-2); }
   .fc-big { font-family: Fraunces, Georgia, serif; font-size: clamp(30px, 7vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
   .fc-big[data-say] { cursor: pointer; transition: color .15s; }
@@ -812,7 +813,7 @@ const LESSONS = [
       ['Me acuesto hasta las 12.', 'Me acuesto a las diez, pero leo hasta las doce.', 'a las = at; hasta las = until.'],
       ['Saco quiero pasear.', 'Saco al perro a pasear.', 'sacar al perro a pasear = take the dog for a walk.'],
     ],
-    pictures: { src: 'materials/acciones-habituales.webp', blank: 'materials/acciones-habituales-blank.webp', title: 'Las acciones habituales — ProfeDeELE', url: 'https://www.profedeele.es/actividad/acciones-habituales/' },
+    pictures: { src: 'materials/acciones-habituales.webp', blank: 'materials/acciones-habituales-blank.webp', deck: 'acciones', title: 'Las acciones habituales — ProfeDeELE', url: 'https://www.profedeele.es/actividad/acciones-habituales/' },
     materials: [
       { title: 'An introduction to psychotherapy, in Spanish — Columbia Psychiatry (YouTube)', file: 'https://www.youtube.com/watch?v=QAHYyQpByw4' },
     ],
@@ -926,6 +927,36 @@ const SETS = [
       { es: 'escribir', pos: 'verb', en: 'to write' },
       { es: 'gustar', pos: 'verb', en: 'to like (to be pleasing)' },
       { es: 'llamarse', pos: 'verb', en: 'to be called (me llamo…)' },
+    ],
+  },
+  {
+    // ProfeDeELE acciones habituales chart (Lección 4), one picture per card: picture on the front, Spanish on the back.
+    id: 'acciones', title: 'Acciones habituales',
+    words: [
+      { es: 'despertarse, levantarse', pos: 'verb', img: 'materials/acciones/01.webp', en: 'to wake up; to get up' },
+      { es: 'dormir, acostarse', pos: 'verb', img: 'materials/acciones/02.webp', en: 'to sleep; to go to bed' },
+      { es: 'ducharse', pos: 'verb', img: 'materials/acciones/03.webp', en: 'to take a shower' },
+      { es: 'lavarse los dientes', kind: 'phrase', img: 'materials/acciones/04.webp', en: 'to brush your teeth' },
+      { es: 'trabajar', pos: 'verb', img: 'materials/acciones/05.webp', en: 'to work' },
+      { es: 'vestirse', pos: 'verb', img: 'materials/acciones/06.webp', en: 'to get dressed' },
+      { es: 'ver la tele', kind: 'phrase', img: 'materials/acciones/07.webp', en: 'to watch TV' },
+      { es: 'desayunar', pos: 'verb', img: 'materials/acciones/08.webp', en: 'to have breakfast' },
+      { es: 'comer, almorzar', pos: 'verb', img: 'materials/acciones/09.webp', en: 'to have lunch' },
+      { es: 'cenar', pos: 'verb', img: 'materials/acciones/10.webp', en: 'to have dinner' },
+      { es: 'hacer deporte', kind: 'phrase', img: 'materials/acciones/11.webp', en: 'to exercise; to play sports' },
+      { es: 'limpiar', pos: 'verb', img: 'materials/acciones/12.webp', en: 'to clean' },
+      { es: 'estudiar', pos: 'verb', img: 'materials/acciones/13.webp', en: 'to study' },
+      { es: 'cocinar', pos: 'verb', img: 'materials/acciones/14.webp', en: 'to cook' },
+      { es: 'hacer la compra', kind: 'phrase', img: 'materials/acciones/15.webp', en: 'to do the grocery shopping' },
+      { es: 'pasear', pos: 'verb', img: 'materials/acciones/16.webp', en: 'to go for a walk' },
+      { es: 'sacar / pasear al perro', kind: 'phrase', img: 'materials/acciones/17.webp', en: 'to take the dog out; to walk the dog' },
+      { es: 'coger / tomar el autobús', kind: 'phrase', img: 'materials/acciones/18.webp', en: 'to take the bus' },
+      { es: 'estar con el móvil', kind: 'phrase', img: 'materials/acciones/19.webp', en: 'to be on your phone' },
+      { es: 'maquillarse', pos: 'verb', img: 'materials/acciones/20.webp', en: 'to put on makeup' },
+      { es: 'quedar con amigos / amigas', kind: 'phrase', img: 'materials/acciones/21.webp', en: 'to meet up with friends' },
+      { es: 'salir de casa', kind: 'phrase', img: 'materials/acciones/22.webp', en: 'to leave the house' },
+      { es: 'volver a casa', kind: 'phrase', img: 'materials/acciones/23.webp', en: 'to come back home' },
+      { es: 'descansar', pos: 'verb', img: 'materials/acciones/24.webp', en: 'to rest' },
     ],
   },
 ];
@@ -1693,7 +1724,7 @@ function renderLessons() {
       ${(l.notes || []).length ? `<div class="lesson-block"><div class="label">Notes</div><ul class="ex">${l.notes.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul></div>` : ''}
       ${(l.corrections || []).length ? `<div class="lesson-block"><div class="label">Corrections</div><ul class="fixes">${l.corrections.map(([, fix, why]) => `<li><div class="fix">${sayBtn(fix)}<span>${fix}</span></div><small>${why}</small></li>`).join('')}</ul></div>` : ''}
       ${gram.length ? `<div class="lesson-block"><div class="label">Grammar</div><div class="link-list">${gram.map(g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`).join('')}</div></div>` : ''}
-      ${l.pictures ? `<div class="lesson-block"><div class="label">Picture cards</div><figure class="pics"><a href="${l.pictures.blank}" target="_blank" rel="noopener"><img src="${l.pictures.blank}" alt="${l.pictures.title}" data-src="${l.pictures.src}" data-blank="${l.pictures.blank}" loading="lazy"></a><figcaption><button class="btn" data-pics>Show words</button><a href="${l.pictures.url}" target="_blank" rel="noopener">${l.pictures.title}</a></figcaption></figure></div>` : ''}
+      ${l.pictures ? `<div class="lesson-block"><div class="label">Picture cards</div><figure class="pics"><a href="${l.pictures.blank}" target="_blank" rel="noopener"><img src="${l.pictures.blank}" alt="${l.pictures.title}" data-src="${l.pictures.src}" data-blank="${l.pictures.blank}" loading="lazy"></a><figcaption><button class="btn" data-pics>Show words</button>${l.pictures.deck ? `<button class="btn" data-study="${l.pictures.deck}">Flashcards</button>` : ''}<a href="${l.pictures.url}" target="_blank" rel="noopener">${l.pictures.title}</a></figcaption></figure></div>` : ''}
       ${l.materials.length ? `<div class="lesson-block"><div class="label">Materials</div><div class="link-list">${l.materials.map(m => `<a class="link-row" href="${m.file}" target="_blank" rel="noopener">${/^https?:/.test(m.file) ? ICON.out : ICON.doc}<span>${m.title}</span></a>`).join('')}</div></div>` : ''}
       <div class="lesson-actions">
         <button class="btn primary" data-study="${l.id}">Flashcards</button>
@@ -1816,8 +1847,8 @@ function fcRender() {
   const w = fc.order[fc.i];
   const esSide = `<div class="fc-big" data-say="${esc(w.es)}">${w.art ? `<span class="art">${w.art}</span>` : ''}${w.es}</div>${w.pos ? `<div class="fc-hint">${w.pos}${w.irr ? ' · irregular' : ''}</div>` : ''}`;
   const enSide = `<div class="fc-mid">${w.en.replace(/;\s*/g, '<br>')}</div>`;
-  const front = fc.dir === 'es' ? esSide : enSide;
-  const back = fc.dir === 'es' ? enSide : esSide;
+  const front = w.img ? `<img class="fc-img" src="${w.img}" alt="">` : fc.dir === 'es' ? esSide : enSide;
+  const back = w.img ? esSide + `<div class="fc-hint">${w.en.replace(/;\s*/g, " · ")}</div>` : fc.dir === 'es' ? enSide : esSide;
   const isL = learned.has(w.es);
   const conj = conjugation(w);
   area.innerHTML = `
