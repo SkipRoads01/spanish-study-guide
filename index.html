@@ -400,6 +400,9 @@
   .n-list li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--border); }
   .n-list li > div { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .n-list small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; white-space: normal; }
+  .pics img { display: block; width: 100%; max-width: 560px; aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--border); }
+  .pics figcaption { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
+  .pics figcaption a { color: var(--muted); }
   .quote { font-family: Fraunces, Georgia, serif; font-size: 20px; line-height: 1.35; margin-top: 4px; }
   .quote small { display: block; font-family: Inter, sans-serif; font-size: 14px; color: var(--muted); margin-top: 4px; }
   .channels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -809,6 +812,7 @@ const LESSONS = [
       ['Me acuesto hasta las 12.', 'Me acuesto a las diez, pero leo hasta las doce.', 'a las = at; hasta las = until.'],
       ['Saco quiero pasear.', 'Saco al perro a pasear.', 'sacar al perro a pasear = take the dog for a walk.'],
     ],
+    pictures: { src: 'materials/acciones-habituales.webp', blank: 'materials/acciones-habituales-blank.webp', title: 'Las acciones habituales — ProfeDeELE', url: 'https://www.profedeele.es/actividad/acciones-habituales/' },
     materials: [
       { title: 'An introduction to psychotherapy, in Spanish — Columbia Psychiatry (YouTube)', file: 'https://www.youtube.com/watch?v=QAHYyQpByw4' },
     ],
@@ -1689,6 +1693,7 @@ function renderLessons() {
       ${(l.notes || []).length ? `<div class="lesson-block"><div class="label">Notes</div><ul class="ex">${l.notes.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul></div>` : ''}
       ${(l.corrections || []).length ? `<div class="lesson-block"><div class="label">Corrections</div><ul class="fixes">${l.corrections.map(([, fix, why]) => `<li><div class="fix">${sayBtn(fix)}<span>${fix}</span></div><small>${why}</small></li>`).join('')}</ul></div>` : ''}
       ${gram.length ? `<div class="lesson-block"><div class="label">Grammar</div><div class="link-list">${gram.map(g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`).join('')}</div></div>` : ''}
+      ${l.pictures ? `<div class="lesson-block"><div class="label">Picture cards</div><figure class="pics"><a href="${l.pictures.blank}" target="_blank" rel="noopener"><img src="${l.pictures.blank}" alt="${l.pictures.title}" data-src="${l.pictures.src}" data-blank="${l.pictures.blank}" loading="lazy"></a><figcaption><button class="btn" data-pics>Show words</button><a href="${l.pictures.url}" target="_blank" rel="noopener">${l.pictures.title}</a></figcaption></figure></div>` : ''}
       ${l.materials.length ? `<div class="lesson-block"><div class="label">Materials</div><div class="link-list">${l.materials.map(m => `<a class="link-row" href="${m.file}" target="_blank" rel="noopener">${/^https?:/.test(m.file) ? ICON.out : ICON.doc}<span>${m.title}</span></a>`).join('')}</div></div>` : ''}
       <div class="lesson-actions">
         <button class="btn primary" data-study="${l.id}">Flashcards</button>
@@ -2037,6 +2042,10 @@ document.addEventListener('click', e => {
   const d = t.dataset;
   if (d.say !== undefined) { e.stopPropagation(); speak(d.say); return; }
   if (d.loop !== undefined) return toggleLoop(d.loop);
+  if (d.pics !== undefined) {
+    const img = t.closest('figure').querySelector('img'), show = img.getAttribute('src') === img.dataset.blank;
+    img.src = img.parentNode.href = show ? img.dataset.src : img.dataset.blank; t.textContent = show ? 'Hide words' : 'Show words'; return;
+  }
   if (d.notes) return notesAction(d, t);
   if (d.learn) return toggleLearned(d.learn);
   if (d.book) return toggleBook(d.book);
