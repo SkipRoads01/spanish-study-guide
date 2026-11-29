@@ -1,0 +1,53 @@
+# Records missing ElevenLabs clips whenever the site's content changes, so audio
+# doesn't depend on the laptop's .env. Needs the repository secret ELEVEN_API_KEY.
+name: Record audio
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, generate_audio.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Record missing clips
+        env:
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+        run: |
+          if [ -z "$ELEVEN_API_KEY" ]; then
+            echo "::warning::ELEVEN_API_KEY secret is not set; no audio recorded."
+            exit 0
+          fi
+          python3 generate_audio.py | grep -v ' skip '
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add audio
+          if git diff --cached --quiet; then echo "No new audio."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record audio"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Pushes made with this token don't start other workflows; ask Pages to rebuild.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "::notice::Pages rebuild request skipped."
