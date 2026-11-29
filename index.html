@@ -840,11 +840,11 @@ const LESSONS = [
       ['Yo me desperto, yo me levanto.', 'Yo me despierto, yo me levanto.', 'despertarse: e → ie (me despierto).'],
       ['Yo me vestio.', 'Yo me visto.', 'vestirse: e → i (me visto).'],
     ],
+    homework: { tasks: ['Describe your daughters’ days in Spanish'] },
     materials: [],
   },
 ];
 
-// Homework reminder shown at the top of every page; checkboxes saved in es.homework as due:<i>.
 // Phrases to repeat aloud over and over (Practice page): [spanish, english]. Loop plays with a pause to repeat.
 const REPEAT = [
   ['Luego me relajo un poco.', 'Then I relax a little.'],
@@ -857,6 +857,7 @@ const REMINDER = {
     { t: 'ProfeDeELE exercise 5: listen and find the one thing the person doesn’t do', url: PROFE },
     { t: 'ProfeDeELE exercise 6: compare Yahaira’s and Lucía’s routines and weekends', url: PROFE },
     { t: 'Watch and learn the terms: Una introducción a psicoterapia (Columbia Psychiatry)', url: 'https://www.youtube.com/watch?v=QAHYyQpByw4' },
+    { t: 'Describe your daughters’ days in Spanish' },
   ],
 };
 
@@ -1646,7 +1647,7 @@ function renderReminder() {
   const el = $('#reminder');
   el.hidden = !REMINDER.tasks.length;
   el.innerHTML = `<div class="panel"><div class="eyebrow">${REMINDER.title}</div>
-    ${REMINDER.tasks.map((t, i) => `<div class="row"><button class="habit" data-hw="due:${i}" aria-pressed="${homework.has('due:' + i)}"><span class="check">${ICON.check}</span><span>${t.t}</span></button><a class="icon-btn" href="${t.url}" target="_blank" rel="noopener" aria-label="Open">${ICON.out}</a></div>`).join('')}</div>`;
+    ${REMINDER.tasks.map((t, i) => `<div class="row"><button class="habit" data-hw="due:${i}" aria-pressed="${homework.has('due:' + i)}"><span class="check">${ICON.check}</span><span>${t.t}</span></button>${t.url ? `<a class="icon-btn" href="${t.url}" target="_blank" rel="noopener" aria-label="Open">${ICON.out}</a>` : ''}</div>`).join('')}</div>`;
 }
 function renderLessons() {
   $('#lesson-list').innerHTML = [...LESSONS].reverse().map(l => {
@@ -1660,7 +1661,7 @@ function renderLessons() {
         <div><div class="eyebrow">Lección ${l.n} · Week ${weekOf(l.date)}</div><h3>${l.title}</h3><div class="meta">${fmtDate(l.date)} · ${l.minutes} min</div></div>
         <div class="ring" style="--p:${done / ws.length}" title="${done} of ${ws.length} learned"><span>${done}/${ws.length}</span></div>
       </div>
-      ${l.homework ? `<div class="lesson-block"><div class="label">Homework</div><div class="link-list"><a class="link-row" href="${l.homework.url}" target="_blank" rel="noopener">${ICON.out}<span>${l.homework.title}</span></a></div>
+      ${l.homework ? `<div class="lesson-block"><div class="label">Homework</div>${l.homework.url ? `<div class="link-list"><a class="link-row" href="${l.homework.url}" target="_blank" rel="noopener">${ICON.out}<span>${l.homework.title}</span></a></div>` : ''}
         ${l.homework.tasks.map((t, i) => `<button class="habit" data-hw="${l.id}:${i}" aria-pressed="${homework.has(l.id + ':' + i)}"><span class="check">${ICON.check}</span><span>${t}</span></button>`).join('')}</div>` : ''}
       ${words.length ? `<div class="lesson-block"><div class="label">Vocabulary</div><div class="chips">${chips(words)}</div></div>` : ''}
       ${phrases.length ? `<div class="lesson-block"><div class="label">Expressions</div><div class="chips">${chips(phrases)}</div></div>` : ''}
