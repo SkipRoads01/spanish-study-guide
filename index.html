@@ -326,7 +326,7 @@
   .missed li span:last-child { color: var(--muted); text-align: right; }
 
   /* ── Grammar ── */
-  .gitem { margin-bottom: 12px; overflow: hidden; }
+  .gitem { margin-bottom: 12px; overflow: hidden; scroll-margin-top: 84px; }
   h2.first { margin-top: 0; }
   .gitem summary {
     list-style: none; cursor: pointer; padding: 18px 20px;
@@ -385,7 +385,7 @@
   .reminder .row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
   .reminder .eyebrow + .row { border-top: 0; }
   .reminder .habit { border-top: 0; flex: 1; }
-  @media (max-width: 420px) { .tabs .tab { font-size: 9px; letter-spacing: -0.03em; } .tabs .tab svg { width: 20px; height: 20px; } }
+  @media (max-width: 520px) { .tabs .tab { flex: 1 1 auto; font-size: 9px; letter-spacing: -0.03em; } .tabs .tab svg { width: 20px; height: 20px; } }
   @media (max-width: 640px) { .reminder { padding: 0 16px; margin-top: 16px; } }
   .repeat { list-style: none; padding: 6px 18px; margin-bottom: 8px; }
   .repeat li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
@@ -419,8 +419,9 @@
   .task p { color: var(--muted); font-size: 14px; }
 
   /* ── Mobile ── */
-  @media (max-width: 1140px) { .tab { padding: 6px 8px; font-size: 13px; } }
-  @media (max-width: 900px) {
+  @media (min-width: 961px) { .topbar-inner { max-width: 1140px; } }
+  @media (max-width: 1130px) { .tab { padding: 6px 8px; font-size: 13px; } }
+  @media (max-width: 960px) {
     /* backdrop-filter would make the header the containing block for the fixed tab bar */
     .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
     .topbar-inner { padding: 12px 16px; }
@@ -562,6 +563,8 @@
     <div class="view-head"><h1>Verbs</h1></div>
     <h2 class="first">Tenses</h2>
     <div id="vb-tenses"></div>
+    <h2>Stem-changing verbs</h2>
+    <div id="vb-stem"></div>
     <h2>Verb + infinitive</h2>
     <div id="vb-inf"></div>
     <h2>Reflexive verbs</h2>
@@ -845,7 +848,7 @@ const LESSONS = [
       { es: 'llevo a mis hijas a la escuela', kind: 'phrase', en: 'I take my daughters to school' },
       { es: 'me como una barrita', kind: 'phrase', en: 'I eat a snack bar' },
     ],
-    grammar: ['continuo', 'reflexivos', 'presente', 'ponersea', 'perifrasis', 'horas'],
+    grammar: ['continuo', 'reflexivos', 'stem-ie', 'stem-ue', 'stem-i', 'presente', 'ponersea', 'perifrasis', 'horas'],
     notes: [
       ['Estoy leyendo.', 'estar + gerund: -ando, -iendo; leer → leyendo.'],
       ['Corriendo, durmiendo, leyendo, andando.', 'running, sleeping, reading, walking'],
@@ -1082,35 +1085,8 @@ const GRAMMAR = [
         ['nosotros', 'sabemos', 'conocemos', 'vemos'],
         ['ellos / ustedes', 'saben', 'conocen', 'ven'],
       ],
-    }, {
-      head: ['e → ie', 'querer', 'pensar', 'empezar'],
-      rows: [
-        ['yo', 'qu<span class="hl">ie</span>ro', 'p<span class="hl">ie</span>nso', 'emp<span class="hl">ie</span>zo'],
-        ['tú', 'qu<span class="hl">ie</span>res', 'p<span class="hl">ie</span>nsas', 'emp<span class="hl">ie</span>zas'],
-        ['él / ella / usted', 'qu<span class="hl">ie</span>re', 'p<span class="hl">ie</span>nsa', 'emp<span class="hl">ie</span>za'],
-        ['nosotros', 'queremos', 'pensamos', 'empezamos'],
-        ['ellos / ustedes', 'qu<span class="hl">ie</span>ren', 'p<span class="hl">ie</span>nsan', 'emp<span class="hl">ie</span>zan'],
-      ],
-    }, {
-      head: ['o / u → ue', 'poder', 'dormir', 'jugar'],
-      rows: [
-        ['yo', 'p<span class="hl">ue</span>do', 'd<span class="hl">ue</span>rmo', 'j<span class="hl">ue</span>go'],
-        ['tú', 'p<span class="hl">ue</span>des', 'd<span class="hl">ue</span>rmes', 'j<span class="hl">ue</span>gas'],
-        ['él / ella / usted', 'p<span class="hl">ue</span>de', 'd<span class="hl">ue</span>rme', 'j<span class="hl">ue</span>ga'],
-        ['nosotros', 'podemos', 'dormimos', 'jugamos'],
-        ['ellos / ustedes', 'p<span class="hl">ue</span>den', 'd<span class="hl">ue</span>rmen', 'j<span class="hl">ue</span>gan'],
-      ],
-    }, {
-      head: ['e → i', 'pedir'],
-      rows: [
-        ['yo', 'p<span class="hl">i</span>do'],
-        ['tú', 'p<span class="hl">i</span>des'],
-        ['él / ella / usted', 'p<span class="hl">i</span>de'],
-        ['nosotros', 'pedimos'],
-        ['ellos / ustedes', 'p<span class="hl">i</span>den'],
-      ],
     }],
-    note: 'Stem changes skip <strong>nosotros</strong>: queremos, podemos, pedimos.<br><strong>ser</strong> — who or what something is. <strong>estar</strong> — where it is, or how it is right now.<br><strong>gustar</strong> agrees with the thing liked: <em>me gusta el café</em>, <em>me gustan los idiomas</em>.',
+    note: '<strong>ser</strong> — who or what something is. <strong>estar</strong> — where it is, or how it is right now.<br><strong>gustar</strong> agrees with the thing liked: <em>me gusta el café</em>, <em>me gustan los idiomas</em>.',
     examples: [
       ['Hablo un poco de español.', 'I speak a little Spanish.'],
       ['Soy psicoterapeuta.', 'I’m a psychotherapist.'],
@@ -1122,6 +1098,111 @@ const GRAMMAR = [
       ['¿Qué haces hoy?', 'What are you doing today?'],
       ['No sé.', 'I don’t know.'],
       ['Me gusta el café.', 'I like coffee.'],
+    ],
+  },
+  {
+    id: 'stem-ie', verbs: 'stem', es: 'e → ie', en: 'e → ie: querer, pensar, despertarse',
+    rule: '<strong>e</strong> becomes <strong>ie</strong>. The change happens in every person except <strong>nosotros</strong>.',
+    tables: [{
+      head: ['e → ie', 'querer', 'pensar', 'empezar'],
+      rows: [
+        ['yo', 'qu<span class="hl">ie</span>ro', 'p<span class="hl">ie</span>nso', 'emp<span class="hl">ie</span>zo'],
+        ['tú', 'qu<span class="hl">ie</span>res', 'p<span class="hl">ie</span>nsas', 'emp<span class="hl">ie</span>zas'],
+        ['él / ella / usted', 'qu<span class="hl">ie</span>re', 'p<span class="hl">ie</span>nsa', 'emp<span class="hl">ie</span>za'],
+        ['nosotros', 'queremos', 'pensamos', 'empezamos'],
+        ['ellos / ustedes', 'qu<span class="hl">ie</span>ren', 'p<span class="hl">ie</span>nsan', 'emp<span class="hl">ie</span>zan'],
+      ],
+    }, {
+      head: ['Reflexive', 'despertarse'],
+      rows: [
+        ['yo', 'me desp<span class="hl">ie</span>rto'],
+        ['tú', 'te desp<span class="hl">ie</span>rtas'],
+        ['él / ella / usted', 'se desp<span class="hl">ie</span>rta'],
+        ['nosotros', 'nos despertamos'],
+        ['ellos / ustedes', 'se desp<span class="hl">ie</span>rtan'],
+      ],
+    }],
+    note: '<strong>tener</strong> and <strong>venir</strong> also change, with an irregular yo: <em>tengo, tienes</em>; <em>vengo, vienes</em>.',
+    examples: [
+      ['Quiero aprender español.', 'I want to learn Spanish.'],
+      ['Empezamos a las nueve.', 'We start at nine.'],
+      ['Me despierto a las siete y me visto.', 'I wake up at seven and get dressed.'],
+    ],
+  },
+  {
+    id: 'stem-ue', verbs: 'stem', es: 'o / u → ue', en: 'o / u → ue: poder, volver, jugar',
+    rule: '<strong>o</strong> becomes <strong>ue</strong>. <em>Jugar</em> changes its <strong>u</strong>. The change happens in every person except <strong>nosotros</strong>.',
+    tables: [{
+      head: ['o → ue', 'poder', 'dormir', 'volver'],
+      rows: [
+        ['yo', 'p<span class="hl">ue</span>do', 'd<span class="hl">ue</span>rmo', 'v<span class="hl">ue</span>lvo'],
+        ['tú', 'p<span class="hl">ue</span>des', 'd<span class="hl">ue</span>rmes', 'v<span class="hl">ue</span>lves'],
+        ['él / ella / usted', 'p<span class="hl">ue</span>de', 'd<span class="hl">ue</span>rme', 'v<span class="hl">ue</span>lve'],
+        ['nosotros', 'podemos', 'dormimos', 'volvemos'],
+        ['ellos / ustedes', 'p<span class="hl">ue</span>den', 'd<span class="hl">ue</span>rmen', 'v<span class="hl">ue</span>lven'],
+      ],
+    }, {
+      head: ['o → ue', 'almorzar', 'soler'],
+      rows: [
+        ['yo', 'alm<span class="hl">ue</span>rzo', 's<span class="hl">ue</span>lo'],
+        ['tú', 'alm<span class="hl">ue</span>rzas', 's<span class="hl">ue</span>les'],
+        ['él / ella / usted', 'alm<span class="hl">ue</span>rza', 's<span class="hl">ue</span>le'],
+        ['nosotros', 'almorzamos', 'solemos'],
+        ['ellos / ustedes', 'alm<span class="hl">ue</span>rzan', 's<span class="hl">ue</span>len'],
+      ],
+    }, {
+      head: ['u → ue', 'jugar'],
+      rows: [
+        ['yo', 'j<span class="hl">ue</span>go'],
+        ['tú', 'j<span class="hl">ue</span>gas'],
+        ['él / ella / usted', 'j<span class="hl">ue</span>ga'],
+        ['nosotros', 'jugamos'],
+        ['ellos / ustedes', 'j<span class="hl">ue</span>gan'],
+      ],
+    }, {
+      head: ['Reflexive', 'acostarse'],
+      rows: [
+        ['yo', 'me ac<span class="hl">ue</span>sto'],
+        ['tú', 'te ac<span class="hl">ue</span>stas'],
+        ['él / ella / usted', 'se ac<span class="hl">ue</span>sta'],
+        ['nosotros', 'nos acostamos'],
+        ['ellos / ustedes', 'se ac<span class="hl">ue</span>stan'],
+      ],
+    }],
+    examples: [
+      ['¿Puedes repetir, por favor?', 'Can you repeat, please?'],
+      ['Vuelvo a casa a las seis.', 'I go back home at six.'],
+      ['Almuerzo sobre la una.', 'I have lunch around one.'],
+      ['Juego al hockey los domingos.', 'I play hockey on Sundays.'],
+      ['Me acuesto a las diez.', 'I go to bed at ten.'],
+    ],
+  },
+  {
+    id: 'stem-i', verbs: 'stem', es: 'e → i', en: 'e → i: pedir, vestirse',
+    rule: '<strong>e</strong> becomes <strong>i</strong>. Only -ir verbs do this. The change happens in every person except <strong>nosotros</strong>.',
+    tables: [{
+      head: ['e → i', 'pedir'],
+      rows: [
+        ['yo', 'p<span class="hl">i</span>do'],
+        ['tú', 'p<span class="hl">i</span>des'],
+        ['él / ella / usted', 'p<span class="hl">i</span>de'],
+        ['nosotros', 'pedimos'],
+        ['ellos / ustedes', 'p<span class="hl">i</span>den'],
+      ],
+    }, {
+      head: ['Reflexive', 'vestirse'],
+      rows: [
+        ['yo', 'me v<span class="hl">i</span>sto'],
+        ['tú', 'te v<span class="hl">i</span>stes'],
+        ['él / ella / usted', 'se v<span class="hl">i</span>ste'],
+        ['nosotros', 'nos vestimos'],
+        ['ellos / ustedes', 'se v<span class="hl">i</span>sten'],
+      ],
+    }],
+    note: '<strong>decir</strong> also changes, with an irregular yo: <em>digo, dices</em>.',
+    examples: [
+      ['Siempre pido un café.', 'I always order a coffee.'],
+      ['Mis hijas se visten rápido.', 'My daughters get dressed quickly.'],
     ],
   },
   {
@@ -1830,7 +1911,7 @@ function fcBuild(shuffled = false) {
 }
 function conjugation(w) {
   if (!w.irr) return '';
-  const t = GRAMMAR.find(g => g.id === 'presente').tables.find(t => t.head.includes(w.es));
+  const t = GRAMMAR.filter(g => g.id === 'presente' || g.verbs === 'stem').flatMap(g => g.tables).find(t => t.head.includes(w.es));
   if (!t) return '';
   const col = t.head.indexOf(w.es);
   return `<div class="fc-conj">${t.rows.map(r => `<span><i>${r[0].split(' ')[0]}</i>${r[col]}</span>`).join('')}</div>`;
@@ -2019,6 +2100,7 @@ function renderGrammar() {
   $('#g-list').innerHTML = GRAMMAR.filter(g => !g.verbs).map(item).join('');
   const order = ['presente', 'continuo', 'perfecto', 'preterito', 'perifrasis', 'futuro'];
   $('#vb-tenses').innerHTML = GRAMMAR.filter(g => g.verbs === 'tense').sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id)).map(item).join('');
+  $('#vb-stem').innerHTML = GRAMMAR.filter(g => g.verbs === 'stem').map(item).join('');
   $('#vb-inf').innerHTML = GRAMMAR.filter(g => g.verbs === 'inf').map(item).join('');
   $('#vb-reflexive').innerHTML = GRAMMAR.filter(g => g.verbs === 'reflexive').map(item).join('');
   $('#vb-like').innerHTML = GRAMMAR.filter(g => g.verbs === 'like').map(item).join('');
@@ -2083,7 +2165,7 @@ document.addEventListener('click', e => {
   if (d.vf) { vFilter = d.vf; renderVocabFilters(); return renderVocab(); }
   if (d.study) { deck = d.study; fcBuild(); location.hash = 'cards'; return; }
   if (d.quiz) { deck = d.quiz; quizSetup(); location.hash = 'quiz'; return; }
-  if (d.open) { setTimeout(() => { const el = $('#g-' + d.open); el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0); return; }
+  if (d.open) { e.preventDefault(); const href = t.getAttribute('href'); history.pushState(null, '', href); go(href.slice(1)); const el = $('#g-' + d.open); el.open = true; el.scrollIntoView({ block: 'start' }); return; }
   if (d.fcdeck) { deck = d.fcdeck; return fcBuild(); }
   if (d.fcdir) { fc.dir = d.fcdir; fc.flipped = false; return fcRender(); }
   if (d.fc) return fcAction(d.fc);
