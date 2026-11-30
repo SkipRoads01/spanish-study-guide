@@ -383,9 +383,9 @@
   .reminder { max-width: 880px; margin: 20px auto 0; padding: 0 20px; }
   .reminder .panel { padding: 14px 18px; border-color: var(--accent); }
   .reminder .eyebrow { margin-bottom: 4px; }
-  .reminder .row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
-  .reminder .eyebrow + .row { border-top: 0; }
-  .reminder .habit { border-top: 0; flex: 1; }
+  .hw-rows .row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
+  .hw-rows .row:first-child, .hw-rows .eyebrow + .row { border-top: 0; }
+  .hw-rows .habit { border-top: 0; flex: 1; }
   @media (max-width: 520px) { .tabs .tab { flex: 1 1 auto; font-size: 9px; letter-spacing: -0.03em; } .tabs .tab svg { width: 20px; height: 20px; } }
   @media (max-width: 640px) { .reminder { padding: 0 16px; margin-top: 16px; } }
   .repeat { list-style: none; padding: 6px 18px; margin-bottom: 8px; }
@@ -629,6 +629,11 @@
     <h2>From your tutor</h2>
     <div class="panel" style="padding: 20px">
       <div class="quote">Frequency &gt; duration.<small>15–20 minutes, five days a week.</small></div>
+    </div>
+
+    <div id="p-done" hidden>
+      <h2>Homework done</h2>
+      <div class="panel hw-rows" style="padding: 8px 20px" id="p-done-list"></div>
     </div>
   </section>
 
@@ -890,9 +895,9 @@ const REMINDER = {
   title: 'Homework',
   tasks: [
     { t: 'ProfeDeELE exercise 5: listen and find the one thing the person doesn’t do', url: PROFE },
-    { t: 'ProfeDeELE exercise 6: compare Yahaira’s and Lucía’s routines and weekends', url: PROFE },
+    { t: 'ProfeDeELE exercise 6: compare Yahaira’s and Lucía’s routines and weekends', url: PROFE, same: 'l3:1' },
     { t: 'Watch and learn the terms: Una introducción a psicoterapia (Columbia Psychiatry)', url: 'https://www.youtube.com/watch?v=QAHYyQpByw4' },
-    { t: 'Describe your daughters’ days in Spanish', url: '#homework' },
+    { t: 'Describe your daughters’ days in Spanish', url: '#homework', same: 'l5:0' },
   ],
 };
 
@@ -1808,7 +1813,9 @@ window.addEventListener('hashchange', () => go(location.hash.slice(1)));
 /* ── Plan ── */
 const weekOf = d => Math.floor((new Date(d + 'T12:00') - new Date(PLAN_START + 'T12:00')) / 864e5 / 7) + 1;
 let challenges = new Set(store.get('es.challenges', []));
-let homework = new Set(store.get('es.homework', []));
+// a lesson's task that is also in the banner shares the banner task's check
+const hwKey = k => { const i = REMINDER.tasks.findIndex(t => t.same === k); return i < 0 ? k : 'due:' + i; };
+let homework = new Set(store.get('es.homework', []).map(hwKey));
 let planStage = null;
 function renderPlan() {
   const live = weekOf(dayKey(new Date()));
@@ -1843,11 +1850,20 @@ function renderStats() {
   $('#st-learned').textContent = ALL.filter(w => learned.has(w.es)).length;
   $('#st-streak').textContent = `${weekDays()}/${PRACTICE_TARGET}`;
 }
+const hwRow = (key, t) => `<div class="row"><button class="habit" data-hw="${key}" aria-pressed="${homework.has(key)}"><span class="check">${ICON.check}</span><span>${t.t}</span></button>${t.url ? `<a class="icon-btn" href="${t.url}"${t.url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} aria-label="Open">${t.url[0] === '#' ? ICON.next : ICON.out}</a>` : ''}</div>`;
 function renderReminder() {
+  const due = REMINDER.tasks.map((t, i) => ['due:' + i, t]).filter(([k]) => !homework.has(k));
   const el = $('#reminder');
-  el.hidden = !REMINDER.tasks.length;
-  el.innerHTML = `<div class="panel"><div class="eyebrow">${REMINDER.title}</div>
-    ${REMINDER.tasks.map((t, i) => `<div class="row"><button class="habit" data-hw="due:${i}" aria-pressed="${homework.has('due:' + i)}"><span class="check">${ICON.check}</span><span>${t.t}</span></button>${t.url ? `<a class="icon-btn" href="${t.url}"${t.url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} aria-label="Open">${t.url[0] === '#' ? ICON.next : ICON.out}</a>` : ''}</div>`).join('')}</div>`;
+  el.hidden = !due.length;
+  el.innerHTML = `<div class="panel hw-rows"><div class="eyebrow">${REMINDER.title}</div>${due.map(([k, t]) => hwRow(k, t)).join('')}</div>`;
+  // finished tasks, most recently checked first
+  const all = new Map([
+    ...LESSONS.flatMap(l => (l.homework ? l.homework.tasks : []).map((t, i) => [l.id + ':' + i, { t, url: l.homework.url }])),
+    ...REMINDER.tasks.map((t, i) => ['due:' + i, t]),
+  ]);
+  const done = [...homework].reverse().filter(k => all.has(k));
+  $('#p-done').hidden = !done.length;
+  $('#p-done-list').innerHTML = done.map(k => hwRow(k, all.get(k))).join('');
 }
 function renderLessons() {
   $('#lesson-list').innerHTML = [...LESSONS].reverse().map(l => {
@@ -1862,7 +1878,7 @@ function renderLessons() {
         <div class="ring" style="--p:${done / ws.length}" title="${done} of ${ws.length} learned"><span>${done}/${ws.length}</span></div>
       </div>
       ${l.homework ? `<div class="lesson-block"><div class="label">Homework</div>${l.homework.url ? `<div class="link-list"><a class="link-row" href="${l.homework.url}"${l.homework.url[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${l.homework.url[0] === '#' ? ICON.next : ICON.out}<span>${l.homework.title}</span></a></div>` : ''}
-        ${l.homework.tasks.map((t, i) => `<button class="habit" data-hw="${l.id}:${i}" aria-pressed="${homework.has(l.id + ':' + i)}"><span class="check">${ICON.check}</span><span>${t}</span></button>`).join('')}</div>` : ''}
+        ${l.homework.tasks.map((t, i) => `<button class="habit" data-hw="${hwKey(l.id + ':' + i)}" aria-pressed="${homework.has(hwKey(l.id + ':' + i))}"><span class="check">${ICON.check}</span><span>${t}</span></button>`).join('')}</div>` : ''}
       ${words.length ? `<div class="lesson-block"><div class="label">Vocabulary</div><div class="chips">${chips(words)}</div></div>` : ''}
       ${phrases.length ? `<div class="lesson-block"><div class="label">Expressions</div><div class="chips">${chips(phrases)}</div></div>` : ''}
       ${natural.length ? `<div class="lesson-block"><div class="label">Natural</div><div class="chips">${chips(natural)}</div></div>` : ''}
