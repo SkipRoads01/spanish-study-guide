@@ -883,6 +883,37 @@ const LESSONS = [
     homework: { title: 'Words and phrases to use', url: '#homework', tasks: ['Describe your daughters’ days in Spanish'] },
     materials: [],
   },
+  {
+    id: 'l6', n: 6, date: '2026-11-30', minutes: 60, title: 'Antes y ahora',
+    words: [
+      { es: '¡no me digas!', kind: 'phrase', natural: true, en: 'you don’t say!; no way!' },
+      { es: '¡anda!', kind: 'phrase', natural: true, en: 'wow!; go on!' },
+      { es: '¡vaya!', kind: 'phrase', natural: true, en: 'wow!; oh dear!' },
+      { es: '¡qué cambio!', kind: 'phrase', natural: true, en: 'what a change!' },
+      { es: 'la verdad es que…', kind: 'phrase', natural: true, en: 'the truth is that…; to be honest…' },
+      { es: 'antes…, pero ahora…', kind: 'phrase', natural: true, en: 'before…, but now…' },
+      { es: 'está lloviendo', kind: 'phrase', en: 'it’s raining' },
+      { es: 'solía', kind: 'phrase', en: 'I used to' },
+      { es: 'documental', art: 'el', en: 'documentary' },
+      { es: 'siesta', art: 'la', en: 'nap' },
+      { es: 'bagel', art: 'el', en: 'bagel' },
+      { es: 'queso crema', art: 'el', en: 'cream cheese' },
+      { es: 'reunión', art: 'la', en: 'meeting' },
+      { es: 'tema', art: 'el', en: 'topic' },
+      { es: 'tranquilo', en: 'calm; quiet' },
+      { es: 'organizado', en: 'organized' },
+      { es: 'merendar', pos: 'verb', irr: true, en: 'to have an afternoon snack' },
+      { es: 'cambiarse', pos: 'verb', en: 'to change clothes' },
+    ],
+    grammar: ['imperfecto', 'antesahora', 'soler', 'poco', 'serestar', 'conectores', 'reflexivos', 'continuo', 'preterito'],
+    corrections: [
+      ['Sí, no sé un día, porque un día de vacaciones.', 'Sí, no sé qué día fue, porque fue un día de vacaciones.', 'no sé qué día fue = I don’t know which day it was.', 'Yes, I don’t know which day it was, because it was a vacation day.'],
+      ['Jugué un poco de hielo, pero en un mini garaje.', 'Jugué un poco al hockey sobre hielo.', 'jugar a + el = al.', 'I played a little ice hockey.'],
+      ['Todos los días se despiertato con mi esposa.', 'Todos los días se despierta con mi esposa.', 'despertarse: e → ie (se despierta).', 'Every day she wakes up with my wife.'],
+      ['Antes tenía muchas reuniones, pero ahora tengo nada.', 'Antes tenía muchas reuniones, pero ahora no tengo nada.', 'no goes before the verb with nada.', 'I used to have lots of meetings, but now I have nothing.'],
+    ],
+    materials: [],
+  },
 ];
 
 // Phrases to repeat aloud over and over (Practice page): [spanish, english]. Loop plays with a pause to repeat.
@@ -1180,6 +1211,15 @@ const GRAMMAR = [
         ['él / ella / usted', 'qu<span class="hl">ie</span>re', 'p<span class="hl">ie</span>nsa', 'emp<span class="hl">ie</span>za'],
         ['nosotros', 'queremos', 'pensamos', 'empezamos'],
         ['ellos / ustedes', 'qu<span class="hl">ie</span>ren', 'p<span class="hl">ie</span>nsan', 'emp<span class="hl">ie</span>zan'],
+      ],
+    }, {
+      head: ['e → ie', 'merendar'],
+      rows: [
+        ['yo', 'mer<span class="hl">ie</span>ndo'],
+        ['tú', 'mer<span class="hl">ie</span>ndas'],
+        ['él / ella / usted', 'mer<span class="hl">ie</span>nda'],
+        ['nosotros', 'merendamos'],
+        ['ellos / ustedes', 'mer<span class="hl">ie</span>ndan'],
       ],
     }, {
       head: ['Reflexive', 'despertarse'],
@@ -1504,6 +1544,67 @@ const GRAMMAR = [
     ],
   },
   {
+    id: 'imperfecto', verbs: 'tense', es: 'El imperfecto', en: 'Imperfect: used to, was doing',
+    rule: '<strong>-ar → -aba</strong>, <strong>-er / -ir → -ía</strong>. For habits in the past, how things were, and what was going on when something else happened.',
+    tables: [{ head: ['-aba / -ía', 'hablar', 'comer', 'vivir'], rows: [
+        ['yo', 'habl<span class="hl">aba</span>', 'com<span class="hl">ía</span>', 'viv<span class="hl">ía</span>'],
+        ['tú', 'habl<span class="hl">abas</span>', 'com<span class="hl">ías</span>', 'viv<span class="hl">ías</span>'],
+        ['él / ella / usted', 'habl<span class="hl">aba</span>', 'com<span class="hl">ía</span>', 'viv<span class="hl">ía</span>'],
+        ['nosotros', 'habl<span class="hl">ábamos</span>', 'com<span class="hl">íamos</span>', 'viv<span class="hl">íamos</span>'],
+        ['ellos / ustedes', 'habl<span class="hl">aban</span>', 'com<span class="hl">ían</span>', 'viv<span class="hl">ían</span>'],
+      ] }, { head: ['Irregular', 'ser', 'ir', 'ver'], rows: [
+        ['yo', '<span class="hl">era</span>', '<span class="hl">iba</span>', '<span class="hl">veía</span>'],
+        ['tú', '<span class="hl">eras</span>', '<span class="hl">ibas</span>', '<span class="hl">veías</span>'],
+        ['él / ella / usted', '<span class="hl">era</span>', '<span class="hl">iba</span>', '<span class="hl">veía</span>'],
+        ['nosotros', '<span class="hl">éramos</span>', '<span class="hl">íbamos</span>', '<span class="hl">veíamos</span>'],
+        ['ellos / ustedes', '<span class="hl">eran</span>', '<span class="hl">iban</span>', '<span class="hl">veían</span>'],
+      ] }],
+    examples: [
+      ['Antes me levantaba a las seis.', 'I used to get up at six.'],
+      ['Después del trabajo, me cambiaba de ropa.', 'After work, I used to change clothes.'],
+      ['Pasaba por el parque cuando empezó a llover.', 'I was passing through the park when it started to rain.'],
+      ['Cuando era niño, siempre jugaba en el parque.', 'When I was a child, I always played in the park.'],
+    ],
+  },
+  {
+    id: 'antesahora', es: 'Antes… pero ahora…', en: 'Before and now',
+    rule: '<strong>Antes</strong> + imperfect, <strong>pero ahora</strong> + present.',
+    examples: [
+      ['Antes trabajaba en una oficina, pero ahora trabajo desde casa.', 'I used to work in an office, but now I work from home.'],
+      ['Antes tenía poco tiempo, pero ahora estoy más tranquilo.', 'I used to have little time, but now I’m calmer.'],
+      ['Antes era muy tímido, pero ahora soy más extrovertido.', 'I used to be very shy, but now I’m more outgoing.'],
+    ],
+  },
+  {
+    id: 'poco', es: 'Poco, poca, pocos, pocas', en: 'Poco: little, few',
+    rule: 'Agrees with the noun. <strong>Un poco de</strong> = a little; <strong>poco</strong> = not much.',
+    examples: [
+      ['Tengo poco tiempo.', 'I don’t have much time.'],
+      ['Hay poca gente.', 'There aren’t many people.'],
+      ['Tengo pocos libros.', 'I have few books.'],
+      ['Hoy tengo pocas reuniones.', 'I have few meetings today.'],
+    ],
+  },
+  {
+    id: 'serestar', es: 'Ser y estar + adjetivo', en: 'Ser and estar: what it’s like, how it is now',
+    rule: '<strong>Ser</strong> for what someone or something is like; <strong>estar</strong> for a state or mood.',
+    examples: [
+      ['Soy organizado.', 'I’m organized.'],
+      ['Hoy estoy cansado.', 'I’m tired today.'],
+      ['Es una persona tranquila.', 'She’s a calm person.'],
+      ['Ahora está tranquila.', 'She’s calm now.'],
+    ],
+  },
+  {
+    id: 'conectores', es: 'Conectores', en: 'Connectors: also, besides, however',
+    rule: '<strong>También</strong> also, <strong>además</strong> besides, <strong>sin embargo</strong> however, <strong>por otro lado</strong> on the other hand.',
+    examples: [
+      ['Me gusta el cine. Además, me gusta leer.', 'I like films. Besides that, I like to read.'],
+      ['Hoy está nublado. Sin embargo, no hace frío.', 'It’s cloudy today. However, it isn’t cold.'],
+      ['También me gusta cocinar.', 'I also like to cook.'],
+    ],
+  },
+  {
     id: 'reflexivos', verbs: 'reflexive', es: 'Verbos reflexivos', en: 'Reflexive verbs: levantarse',
     rule: 'The pronoun matches the person: <strong>me, te, se, nos, se</strong>. It goes before the verb, or joins the end of an infinitive: <em>tengo que levantarme</em>.',
     tables: [{
@@ -1539,12 +1640,13 @@ const GRAMMAR = [
   },
   {
     id: 'soler', verbs: 'inf', es: 'Soler + infinitivo', en: 'Soler: what you usually do',
-    rule: '<strong>Soler</strong> + infinitive = “usually”. It changes o → ue: <em>suelo, sueles, suele, solemos, suelen</em>.',
+    rule: '<strong>Soler</strong> + infinitive = “usually”. It changes o → ue: <em>suelo, sueles, suele, solemos, suelen</em>. In the past, <em>solía</em> = used to.',
     examples: [
       ['Suelo desayunar a las siete.', 'I usually have breakfast at seven.'],
       ['Suelo leer antes de dormir.', 'I usually read before going to sleep.'],
       ['¿A qué hora sueles cenar?', 'What time do you usually have dinner?'],
       ['Mis hijas suelen levantarse tarde.', 'My daughters usually get up late.'],
+      ['Solía jugar al fútbol con mis amigos.', 'I used to play soccer with my friends.'],
     ],
   },
   {
@@ -2184,7 +2286,7 @@ function renderGrammar() {
       </div>
     </details>`;
   $('#g-list').innerHTML = GRAMMAR.filter(g => !g.verbs).map(item).join('');
-  const order = ['presente', 'continuo', 'perfecto', 'preterito', 'perifrasis', 'futuro'];
+  const order = ['presente', 'continuo', 'perfecto', 'preterito', 'imperfecto', 'perifrasis', 'futuro'];
   $('#vb-tenses').innerHTML = GRAMMAR.filter(g => g.verbs === 'tense').sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id)).map(item).join('');
   $('#vb-stem').innerHTML = GRAMMAR.filter(g => g.verbs === 'stem').map(item).join('');
   $('#vb-inf').innerHTML = GRAMMAR.filter(g => g.verbs === 'inf').map(item).join('');
