@@ -48,6 +48,7 @@ def spanish_strings():
         ...LESSONS.flatMap(l => (l.notes || []).map(n => [n[0], n[0]])),
         ...BOOKS.flatMap(b => (b.passages || []).map(x => [x[0], x[0]])),
         ...REPEAT.map(r => [r[0], r[0]]),
+        ...HELP.sections.flatMap(x => x.items.map(i => [i[0], i[0]])),
       ];
       console.log(JSON.stringify([...new Map(out).entries()]));
     """

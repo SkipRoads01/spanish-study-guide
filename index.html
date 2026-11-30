@@ -580,6 +580,12 @@
     <div id="g-list"></div>
   </section>
 
+  <!-- Homework help -->
+  <section class="view" id="view-homework" hidden>
+    <div class="view-head"><h1 id="hw-title"></h1></div>
+    <div id="hw-list"></div>
+  </section>
+
   <!-- Reading -->
   <section class="view" id="view-reading" hidden>
     <div class="view-head"><h1>Reading</h1></div>
@@ -756,17 +762,17 @@ const LESSONS = [
     ],
     notes: [
       ['De mi vida actual me gusta mi cambio de profesión y los nuevos retos que ello supone.', 'What I like about my life now is my career change and the new challenges it brings.'],
-      ['Por la tarde.', 'Roll the r in por.'],
-      ['A mí me gusta. A él le gusta.', 'a mí / a él go with gustar.'],
-      ['Él lee un libro.', 'lee: leer, third person.'],
-      ['Juego al béisbol.', 'juego: I play (jugar).'],
+      ['Por la tarde.', 'In the afternoon. Roll the r in por.'],
+      ['A mí me gusta. A él le gusta.', 'I like it. He likes it. (a mí / a él go with gustar)'],
+      ['Él lee un libro.', 'He reads a book. (lee: leer, third person)'],
+      ['Juego al béisbol.', 'I play baseball. (juego: jugar)'],
       ['Les va muy bien, la verdad.', 'They’re doing very well, honestly.'],
       ['¿A qué te dedicas?', 'What do you do? (dedicarse)'],
       ['Hace un poco de frío. Está nublado.', 'It’s a little cold. It’s cloudy.'],
-      ['Me gusta muchísimo.', 'muchísimo: more than mucho.'],
-      ['Películas.', 'pe-LÍ-cu-las.'],
-      ['¿Cómo te va? ¿Cómo le va?', 'tú → usted: te becomes le.'],
-      ['¿Te gusta la clase? ¿Le gusta la clase?', 'tú → usted.'],
+      ['Me gusta muchísimo.', 'I like it very, very much. (muchísimo: more than mucho)'],
+      ['Películas.', 'Films. (pe-LÍ-cu-las)'],
+      ['¿Cómo te va? ¿Cómo le va?', 'How’s it going? (tú, then usted: te becomes le)'],
+      ['¿Te gusta la clase? ¿Le gusta la clase?', 'Do you like the class? (tú, then usted)'],
     ],
     homework: {
       title: 'Everyday routines — ProfeDeELE exercises', url: 'https://www.profedeele.es/actividad/acciones-habituales/',
@@ -851,7 +857,7 @@ const LESSONS = [
     ],
     grammar: ['continuo', 'reflexivos', 'stem-ie', 'stem-ue', 'stem-i', 'presente', 'ponersea', 'perifrasis', 'horas'],
     notes: [
-      ['Estoy leyendo.', 'estar + gerund: -ando, -iendo; leer → leyendo.'],
+      ['Estoy leyendo.', 'I’m reading. (estar + gerund: -ando, -iendo; leer → leyendo)'],
       ['Corriendo, durmiendo, leyendo, andando.', 'running, sleeping, reading, walking'],
       ['Estoy comiendo. María está durmiendo.', 'I’m eating. María is sleeping.'],
       ['Estaba comiendo. Estaré comiendo.', 'I was eating. I’ll be eating. Only estar changes tense.'],
@@ -869,7 +875,7 @@ const LESSONS = [
       ['Yo me desperto, yo me levanto.', 'Yo me despierto, yo me levanto.', 'despertarse: e → ie (me despierto).', 'I wake up, I get up.'],
       ['Yo me vestio.', 'Yo me visto.', 'vestirse: e → i (me visto).', 'I get dressed.'],
     ],
-    homework: { tasks: ['Describe your daughters’ days in Spanish'] },
+    homework: { title: 'Words and phrases to use', url: '#homework', tasks: ['Describe your daughters’ days in Spanish'] },
     materials: [],
   },
 ];
@@ -886,7 +892,7 @@ const REMINDER = {
     { t: 'ProfeDeELE exercise 5: listen and find the one thing the person doesn’t do', url: PROFE },
     { t: 'ProfeDeELE exercise 6: compare Yahaira’s and Lucía’s routines and weekends', url: PROFE },
     { t: 'Watch and learn the terms: Una introducción a psicoterapia (Columbia Psychiatry)', url: 'https://www.youtube.com/watch?v=QAHYyQpByw4' },
-    { t: 'Describe your daughters’ days in Spanish' },
+    { t: 'Describe your daughters’ days in Spanish', url: '#homework' },
   ],
 };
 
@@ -964,6 +970,63 @@ const SETS = [
     ],
   },
 ];
+
+// Help page for a homework task (#homework, linked from REMINDER and the lesson): items are [spanish, english].
+const HELP = {
+  title: 'Describe your daughters’ days',
+  topics: ['reflexivos', 'stem-ie', 'stem-ue', 'stem-i', 'horas', 'soler', 'ponersea'],
+  sections: [
+    { title: 'Verbs: she, they', items: [
+      ['se despierta, se despiertan', 'she wakes up, they wake up'],
+      ['se levanta, se levantan', 'she gets up, they get up'],
+      ['se ducha, se duchan', 'she showers, they shower'],
+      ['se viste, se visten', 'she gets dressed, they get dressed'],
+      ['desayuna, desayunan', 'she has breakfast, they have breakfast'],
+      ['va a la escuela, van a la escuela', 'she goes to school, they go to school'],
+      ['almuerza, almuerzan', 'she has lunch, they have lunch'],
+      ['vuelve a casa, vuelven a casa', 'she comes home, they come home'],
+      ['hace los deberes, hacen los deberes', 'she does her homework, they do their homework'],
+      ['juega, juegan', 'she plays, they play'],
+      ['lee, leen', 'she reads, they read'],
+      ['ve la tele, ven la tele', 'she watches TV, they watch TV'],
+      ['queda con amigas, quedan con amigas', 'she meets up with friends, they meet up with friends'],
+      ['cena, cenan', 'she has dinner, they have dinner'],
+      ['se lava los dientes, se lavan los dientes', 'she brushes her teeth, they brush their teeth'],
+      ['se acuesta, se acuestan', 'she goes to bed, they go to bed'],
+    ] },
+    { title: 'When', items: [
+      ['entre semana', 'on weekdays'],
+      ['los fines de semana', 'on weekends'],
+      ['todos los días', 'every day'],
+      ['a las siete y media', 'at seven thirty'],
+      ['sobre las ocho', 'around eight'],
+      ['después de la escuela', 'after school'],
+      ['antes de cenar', 'before dinner'],
+    ] },
+    { title: 'Linking', items: [
+      ['primero', 'first'],
+      ['luego', 'then'],
+      ['más tarde', 'later'],
+      ['por último', 'finally'],
+      ['mientras', 'while'],
+      ['en cambio', 'whereas; on the other hand'],
+    ] },
+    { title: 'Sentence starters', items: [
+      ['Entre semana, mis hijas se levantan a las…', 'On weekdays, my daughters get up at…'],
+      ['La mayor se despierta a las…, pero la menor…', 'The older one wakes up at…, but the younger one…'],
+      ['Después de la escuela, les gusta…', 'After school, they like to…'],
+      ['Las dos suelen…', 'They both usually…'],
+      ['Por la noche, se ponen a…', 'At night, they start…'],
+    ] },
+    { title: 'Example: Ana’s day', items: [
+      ['Ana se despierta a las siete y se viste.', 'Ana wakes up at seven and gets dressed.'],
+      ['Primero desayuna y luego va a la escuela.', 'First she has breakfast, and then she goes to school.'],
+      ['Vuelve a casa sobre las tres y hace los deberes.', 'She comes home around three and does her homework.'],
+      ['Antes de cenar, juega con su perro.', 'Before dinner, she plays with her dog.'],
+      ['Por último, lee un poco y se acuesta a las nueve.', 'Finally, she reads a little and goes to bed at nine.'],
+    ] },
+  ],
+};
 
 // Books the user is reading in Spanish (Reading page). Each book's words join vocabulary,
 // flashcards and the quiz as their own deck; passages get audio.
@@ -1729,7 +1792,7 @@ function speak(text, onEnd, fromLoop) {
 const sayBtn = (text, label = 'Listen') => `<button class="icon-btn" data-say="${esc(text)}" aria-label="${label}">${ICON.speak}</button>`;
 
 /* ── Routing ── */
-const TABS = ['lessons', 'vocab', 'natural', 'verbs', 'cards', 'book', 'quiz', 'grammar', 'reading', 'notes', 'practice'];
+const TABS = ['lessons', 'vocab', 'natural', 'verbs', 'cards', 'book', 'quiz', 'grammar', 'reading', 'notes', 'practice', 'homework'];
 let current = null;
 function go(tab) {
   if (!TABS.includes(tab)) tab = 'lessons';
@@ -1784,7 +1847,7 @@ function renderReminder() {
   const el = $('#reminder');
   el.hidden = !REMINDER.tasks.length;
   el.innerHTML = `<div class="panel"><div class="eyebrow">${REMINDER.title}</div>
-    ${REMINDER.tasks.map((t, i) => `<div class="row"><button class="habit" data-hw="due:${i}" aria-pressed="${homework.has('due:' + i)}"><span class="check">${ICON.check}</span><span>${t.t}</span></button>${t.url ? `<a class="icon-btn" href="${t.url}" target="_blank" rel="noopener" aria-label="Open">${ICON.out}</a>` : ''}</div>`).join('')}</div>`;
+    ${REMINDER.tasks.map((t, i) => `<div class="row"><button class="habit" data-hw="due:${i}" aria-pressed="${homework.has('due:' + i)}"><span class="check">${ICON.check}</span><span>${t.t}</span></button>${t.url ? `<a class="icon-btn" href="${t.url}"${t.url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} aria-label="Open">${t.url[0] === '#' ? ICON.next : ICON.out}</a>` : ''}</div>`).join('')}</div>`;
 }
 function renderLessons() {
   $('#lesson-list').innerHTML = [...LESSONS].reverse().map(l => {
@@ -1798,7 +1861,7 @@ function renderLessons() {
         <div><div class="eyebrow">Lección ${l.n} · Week ${weekOf(l.date)}</div><h3>${l.title}</h3><div class="meta">${fmtDate(l.date)} · ${l.minutes} min</div></div>
         <div class="ring" style="--p:${done / ws.length}" title="${done} of ${ws.length} learned"><span>${done}/${ws.length}</span></div>
       </div>
-      ${l.homework ? `<div class="lesson-block"><div class="label">Homework</div>${l.homework.url ? `<div class="link-list"><a class="link-row" href="${l.homework.url}" target="_blank" rel="noopener">${ICON.out}<span>${l.homework.title}</span></a></div>` : ''}
+      ${l.homework ? `<div class="lesson-block"><div class="label">Homework</div>${l.homework.url ? `<div class="link-list"><a class="link-row" href="${l.homework.url}"${l.homework.url[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${l.homework.url[0] === '#' ? ICON.next : ICON.out}<span>${l.homework.title}</span></a></div>` : ''}
         ${l.homework.tasks.map((t, i) => `<button class="habit" data-hw="${l.id}:${i}" aria-pressed="${homework.has(l.id + ':' + i)}"><span class="check">${ICON.check}</span><span>${t}</span></button>`).join('')}</div>` : ''}
       ${words.length ? `<div class="lesson-block"><div class="label">Vocabulary</div><div class="chips">${chips(words)}</div></div>` : ''}
       ${phrases.length ? `<div class="lesson-block"><div class="label">Expressions</div><div class="chips">${chips(phrases)}</div></div>` : ''}
@@ -1863,6 +1926,12 @@ function notesAction(d, btn) {
   }
   const text = notes.map(n => `${n.d}: ${n.t}`).join('\n\n');
   navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy all', 1500); }).catch(() => {});
+}
+function renderHelp() {
+  $('#hw-title').textContent = HELP.title;
+  $('#hw-list').innerHTML = HELP.sections.map((x, i) => `<h2${i ? '' : ' class="first"'}>${x.title}</h2>
+    <div class="panel" style="padding: 8px 20px"><ul class="ex">${x.items.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul></div>`).join('')
+    + `<h2>Topics</h2><div class="panel" style="padding: 8px 20px"><div class="link-list">${HELP.topics.map(id => GRAMMAR.find(g => g.id === id)).map(g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`).join('')}</div></div>`;
 }
 function renderReading() {
   $('#r-list').innerHTML = BOOKS.length ? BOOKS.map(b => {
@@ -2219,6 +2288,7 @@ renderVocab();
 renderBook();
 renderNatural();
 renderReading();
+renderHelp();
 renderNotes();
 fcBuild();
 quizSetup();
