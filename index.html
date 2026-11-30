@@ -194,6 +194,7 @@
   .fixes .fix { display: contents; }
   .fixes .fix .icon-btn { grid-column: 1; width: 30px; height: 30px; }
   .fixes .fix span { grid-column: 2; font-weight: 600; align-self: center; }
+  .fixes .en { grid-column: 2; font-size: 15px; }
   .fixes small { grid-column: 2; color: var(--muted); font-size: 13px; }
   .lesson-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
 
@@ -655,11 +656,11 @@ const LESSONS = [
     ],
     grammar: ['enlazar', 'edad', 'preterito', 'concordancia', 'variedades', 'perifrasis', 'cortesia'],
     corrections: [
-      ['Trabajé en finanzas durante diez y cinco años.', 'Trabajé en finanzas durante quince años.', '15 is one word: quince.'],
-      ['los gentes', 'la gente', 'gente is singular.'],
-      ['Mis hijas se gustan nadar.', 'A mis hijas les gusta nadar.', 'gustar takes a + person and les.'],
-      ['Hace probablemente 10 años pasado por la viaje aventura.', 'Hace probablemente diez años que fui de viaje de aventura.', 'hace + time + que + preterite.'],
-      ['Jugo béisbol y mis amigos hablan español en la liga.', 'Juego béisbol y mis amigos hablan español en la liga.', 'jugar → juego (I play).'],
+      ['Trabajé en finanzas durante diez y cinco años.', 'Trabajé en finanzas durante quince años.', '15 is one word: quince.', 'I worked in finance for fifteen years.'],
+      ['los gentes', 'la gente', 'gente is singular.', 'people'],
+      ['Mis hijas se gustan nadar.', 'A mis hijas les gusta nadar.', 'gustar takes a + person and les.', 'My daughters like to swim.'],
+      ['Hace probablemente 10 años pasado por la viaje aventura.', 'Hace probablemente diez años que fui de viaje de aventura.', 'hace + time + que + preterite.', 'I went on an adventure trip probably ten years ago.'],
+      ['Jugo béisbol y mis amigos hablan español en la liga.', 'Juego béisbol y mis amigos hablan español en la liga.', 'jugar → juego (I play).', 'I play baseball, and my friends in the league speak Spanish.'],
     ],
     materials: [
       { title: 'Importance of immersion at home', file: 'materials/immersion-at-home.pdf' },
@@ -699,11 +700,11 @@ const LESSONS = [
     ],
     grammar: ['hace', 'preterito', 'futuro', 'gustar', 'irbien', 'edad'],
     corrections: [
-      ['Gracias por la planear.', 'Gracias por planear.', 'No article before a verb.'],
-      ['Sí, vive en el norte de Boston.', 'Sí, vivo en el norte de Boston.', 'yo → vivo.'],
-      ['En una pequeña puebla a nombre de Swampscott.', 'En un pequeño pueblo llamado Swampscott.', 'el pueblo; “called” is llamado.'],
-      ['Cerca de la ser.', 'Cerca del mar.', 'de + el = del; el mar.'],
-      ['Laila es nueva años y Eda es diez y tres años.', 'Laila tiene nueve años y Eda tiene trece años.', 'Age uses tener. 9 is nueve, 13 is trece.'],
+      ['Gracias por la planear.', 'Gracias por planear.', 'No article before a verb.', 'Thank you for planning.'],
+      ['Sí, vive en el norte de Boston.', 'Sí, vivo en el norte de Boston.', 'yo → vivo.', 'Yes, I live north of Boston.'],
+      ['En una pequeña puebla a nombre de Swampscott.', 'En un pequeño pueblo llamado Swampscott.', 'el pueblo; “called” is llamado.', 'In a small town called Swampscott.'],
+      ['Cerca de la ser.', 'Cerca del mar.', 'de + el = del; el mar.', 'Near the sea.'],
+      ['Laila es nueva años y Eda es diez y tres años.', 'Laila tiene nueve años y Eda tiene trece años.', 'Age uses tener. 9 is nueve, 13 is trece.', 'Laila is nine and Eda is thirteen.'],
     ],
     materials: [
       { title: 'Expressing likes with gustar — ProfeDeELE, a site of free Spanish lessons', file: 'https://www.profedeele.es/funciones/expresar-gustos/' },
@@ -747,11 +748,11 @@ const LESSONS = [
     ],
     grammar: ['tiempo', 'gustar', 'momentos', 'reflexivos', 'continuo', 'perfecto', 'comparativos'],
     corrections: [
-      ['Hace poco de frío.', 'Hace un poco de frío.', 'un poco de = a little.'],
-      ['Me gusta las películas españolas.', 'Me gustan las películas españolas.', 'Plural thing liked → gustan.'],
-      ['Mis hijas les gustan.', 'A mis hijas les gusta.', 'a + person; gusta agrees with the thing liked.'],
-      ['Me gustan chino, español e inglés.', 'Me gustan el chino, el español y el inglés.', 'Languages take el after gustar.'],
-      ['Por la noche prefiero gustar.', 'Por la noche prefiero estudiar.', 'preferir + the activity itself.'],
+      ['Hace poco de frío.', 'Hace un poco de frío.', 'un poco de = a little.', 'It’s a little cold.'],
+      ['Me gusta las películas españolas.', 'Me gustan las películas españolas.', 'Plural thing liked → gustan.', 'I like Spanish films.'],
+      ['Mis hijas les gustan.', 'A mis hijas les gusta.', 'a + person; gusta agrees with the thing liked.', 'My daughters like it.'],
+      ['Me gustan chino, español e inglés.', 'Me gustan el chino, el español y el inglés.', 'Languages take el after gustar.', 'I like Chinese, Spanish and English.'],
+      ['Por la noche prefiero gustar.', 'Por la noche prefiero estudiar.', 'preferir + the activity itself.', 'At night I prefer to study.'],
     ],
     notes: [
       ['De mi vida actual me gusta mi cambio de profesión y los nuevos retos que ello supone.', 'What I like about my life now is my career change and the new challenges it brings.'],
@@ -810,11 +811,11 @@ const LESSONS = [
     ],
     grammar: ['reflexivos', 'soler', 'horas', 'momentos', 'infinitivo', 'tenerque', 'perifrasis', 'terminarde'],
     corrections: [
-      ['Un poco, un poco cantado.', 'Un poco, un poco cansado.', 'cansado = tired.'],
-      ['Dar comida de mi quiero.', 'Le doy comida a mi perro.', 'dar → doy; le … a + who gets it.'],
-      ['Después tiro a la basura.', 'Después tiro la basura.', 'tirar la basura = take out the trash.'],
-      ['Me acuesto hasta las 12.', 'Me acuesto a las diez, pero leo hasta las doce.', 'a las = at; hasta las = until.'],
-      ['Saco quiero pasear.', 'Saco al perro a pasear.', 'sacar al perro a pasear = take the dog for a walk.'],
+      ['Un poco, un poco cantado.', 'Un poco, un poco cansado.', 'cansado = tired.', 'A little, a little tired.'],
+      ['Dar comida de mi quiero.', 'Le doy comida a mi perro.', 'dar → doy; le … a + who gets it.', 'I give my dog food.'],
+      ['Después tiro a la basura.', 'Después tiro la basura.', 'tirar la basura = take out the trash.', 'Then I take out the trash.'],
+      ['Me acuesto hasta las 12.', 'Me acuesto a las diez, pero leo hasta las doce.', 'a las = at; hasta las = until.', 'I go to bed at ten, but I read until twelve.'],
+      ['Saco quiero pasear.', 'Saco al perro a pasear.', 'sacar al perro a pasear = take the dog for a walk.', 'I take the dog out for a walk.'],
     ],
     pictures: { src: 'materials/acciones-habituales.webp', blank: 'materials/acciones-habituales-blank.webp', deck: 'acciones', title: 'Las acciones habituales — ProfeDeELE', url: 'https://www.profedeele.es/actividad/acciones-habituales/' },
     materials: [
@@ -863,10 +864,10 @@ const LESSONS = [
       ['Me como una barrita.', 'I eat a snack bar.'],
     ],
     corrections: [
-      ['Consado. Gonzalo, poco Gonzalo.', 'Un poco cansado.', 'cansado = tired.'],
-      ['Ella no quiera con amigos.', 'Ella no queda con amigos.', 'quedar con = to meet up with.'],
-      ['Yo me desperto, yo me levanto.', 'Yo me despierto, yo me levanto.', 'despertarse: e → ie (me despierto).'],
-      ['Yo me vestio.', 'Yo me visto.', 'vestirse: e → i (me visto).'],
+      ['Consado. Gonzalo, poco Gonzalo.', 'Un poco cansado.', 'cansado = tired.', 'A little tired.'],
+      ['Ella no quiera con amigos.', 'Ella no queda con amigos.', 'quedar con = to meet up with.', 'She doesn’t meet up with friends.'],
+      ['Yo me desperto, yo me levanto.', 'Yo me despierto, yo me levanto.', 'despertarse: e → ie (me despierto).', 'I wake up, I get up.'],
+      ['Yo me vestio.', 'Yo me visto.', 'vestirse: e → i (me visto).', 'I get dressed.'],
     ],
     homework: { tasks: ['Describe your daughters’ days in Spanish'] },
     materials: [],
@@ -1803,7 +1804,7 @@ function renderLessons() {
       ${phrases.length ? `<div class="lesson-block"><div class="label">Expressions</div><div class="chips">${chips(phrases)}</div></div>` : ''}
       ${natural.length ? `<div class="lesson-block"><div class="label">Natural</div><div class="chips">${chips(natural)}</div></div>` : ''}
       ${(l.notes || []).length ? `<div class="lesson-block"><div class="label">Notes</div><ul class="ex">${l.notes.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul></div>` : ''}
-      ${(l.corrections || []).length ? `<div class="lesson-block"><div class="label">Corrections</div><ul class="fixes">${l.corrections.map(([, fix, why]) => `<li><div class="fix">${sayBtn(fix)}<span>${fix}</span></div><small>${why}</small></li>`).join('')}</ul></div>` : ''}
+      ${(l.corrections || []).length ? `<div class="lesson-block"><div class="label">Corrections</div><ul class="fixes">${l.corrections.map(([, fix, why, en]) => `<li><div class="fix">${sayBtn(fix)}<span>${fix}</span></div><div class="en">${en}</div><small>${why}</small></li>`).join('')}</ul></div>` : ''}
       ${gram.length ? `<div class="lesson-block"><div class="label">Grammar</div><div class="link-list">${gram.map(g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`).join('')}</div></div>` : ''}
       ${l.pictures ? `<div class="lesson-block"><div class="label">Picture cards</div><figure class="pics"><a href="${l.pictures.blank}" target="_blank" rel="noopener"><img src="${l.pictures.blank}" alt="${l.pictures.title}" data-src="${l.pictures.src}" data-blank="${l.pictures.blank}" loading="lazy"></a><figcaption><button class="btn" data-pics>Show words</button>${l.pictures.deck ? `<button class="btn" data-study="${l.pictures.deck}">Flashcards</button>` : ''}<a href="${l.pictures.url}" target="_blank" rel="noopener">${l.pictures.title}</a></figcaption></figure></div>` : ''}
       ${l.materials.length ? `<div class="lesson-block"><div class="label">Materials</div><div class="link-list">${l.materials.map(m => `<a class="link-row" href="${m.file}" target="_blank" rel="noopener">${/^https?:/.test(m.file) ? ICON.out : ICON.doc}<span>${m.title}</span></a>`).join('')}</div></div>` : ''}
