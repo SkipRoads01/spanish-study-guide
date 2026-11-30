@@ -75,7 +75,7 @@
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 880px; margin: 0 auto; padding: 14px 20px;
+    max-width: 760px; margin: 0 auto; padding: 14px 20px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .brand { font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
@@ -92,9 +92,9 @@
   .tab:hover { color: var(--text); background: var(--surface-2); }
   .tab[aria-current="page"] { background: var(--text); color: var(--bg); }
   .tab svg { display: none; width: 22px; height: 22px; }
-  .tab .short { display: none; }
+  .badge { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
 
-  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
   .view-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
   h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; letter-spacing: -0.02em; line-height: 1.1; }
   h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
@@ -141,24 +141,6 @@
   .stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.1; }
   .stat span { color: var(--muted); font-size: 14px; }
   .lesson { padding: 22px; margin-bottom: 16px; }
-  .plan { padding: 22px; margin-bottom: 28px; }
-  .plan-weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 20px; }
-  .pw { height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 600; color: var(--muted); transition: all .15s; }
-  .pw:hover { border-color: var(--muted); color: var(--text); }
-  .pw.past { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
-  .pw.now { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .pw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
-  .plan h3 { font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; margin: 2px 0 2px; }
-  .plan-list { list-style: none; margin: 16px 0 6px; }
-  .plan-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px; padding: 10px 12px; border-radius: 12px; }
-  .plan-list li.now { background: var(--surface-2); }
-  .plan-list .wk { font-size: 13px; font-weight: 600; color: var(--muted); grid-row: span 2; padding-top: 2px; }
-  .plan-list li.now .wk { color: var(--accent); }
-  .plan-list b { font-weight: 600; }
-  .plan-list i { font-style: normal; color: var(--muted); font-size: 14px; }
-  .plan-list .lnk { font-size: 13px; color: var(--accent); font-weight: 600; margin-left: 8px; text-decoration: none; }
-  .plan-list .lnk:hover { text-decoration: underline; }
-  .plan .label { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
   .ex-note { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
   .ex .art { color: var(--muted); font-weight: 400; }
   .notes-list { margin: 0; padding-left: 18px; color: var(--text); font-size: 15px; line-height: 1.5; }
@@ -197,6 +179,48 @@
   .fixes .en { grid-column: 2; font-size: 15px; }
   .fixes small { grid-column: 2; color: var(--muted); font-size: 13px; }
   .lesson-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .subnav { display: flex; gap: 4px; padding: 4px; margin-bottom: 24px; border-radius: 14px; background: var(--surface-2); }
+  .subnav a { flex: 1; padding: 8px 6px; border-radius: 10px; text-align: center; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .subnav a[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .today-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .today-head h1 { margin: 2px 0; }
+  .back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 14px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
+  .back svg { width: 16px; height: 16px; }
+  .step { margin-bottom: 10px; }
+  .step-head { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+  .step-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 18px; font-weight: 600; }
+  .step-open i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 14px; background: var(--accent-soft); color: var(--accent); }
+  .step-open span { flex: 1; min-width: 0; }
+  .step-open small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .step-open .chev { width: 20px; height: 20px; color: var(--muted); flex: none; transition: transform .2s; }
+  .step.open .chev { transform: rotate(180deg); }
+  .step.done .step-open span { color: var(--muted); }
+  .step-body { padding: 0 18px 18px; }
+  .step-body .repeat { padding: 0; margin: 0; }
+  .step-body small { color: var(--muted); font-size: 13px; display: block; }
+  .more { margin-top: 12px; }
+  .more summary { cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 500; padding: 6px 0; }
+  .past { list-style: none; overflow: hidden; }
+  .past a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-top: 1px solid var(--border); text-decoration: none; }
+  .past li:first-child a { border-top: 0; }
+  .past a:hover { background: var(--surface-2); }
+  .past span { flex: 1; min-width: 0; font-weight: 600; }
+  .past small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+  .past svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+
+  /* ── Drive ── */
+  .drive { padding: 32px 24px; text-align: center; }
+  .drive-state { color: var(--muted); font-size: 14px; font-weight: 600; min-height: 22px; }
+  .drive-state.on { color: var(--accent); }
+  .drive-en { font-family: Fraunces, Georgia, serif; font-size: clamp(24px, 6vw, 34px); font-weight: 600; line-height: 1.25; margin: 14px 0; min-height: 84px; display: grid; place-items: center; }
+  .drive-es { font-size: 20px; font-weight: 600; min-height: 30px; }
+  .drive-es .miss { color: var(--accent); }
+  .drive-heard { color: var(--muted); min-height: 24px; margin-top: 4px; }
+  .drive-go { width: 100%; max-width: 360px; height: 88px; border-radius: 24px; font-size: 24px; margin: 22px auto 0; display: flex; }
+  .drive-tools { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+  .drive-tools .btn { height: 60px; flex: 1; max-width: 175px; font-size: 17px; }
 
   /* ── Vocabulary ── */
   .search {
@@ -380,14 +404,9 @@
   .habit .check { width: 26px; height: 26px; }
   .habit[aria-pressed="true"] .check { background: var(--ok); border-color: var(--ok); color: var(--surface); }
   .habit[aria-pressed="true"] span { color: var(--muted); }
-  .reminder { max-width: 880px; margin: 20px auto 0; padding: 0 20px; }
-  .reminder .panel { padding: 14px 18px; border-color: var(--accent); }
-  .reminder .eyebrow { margin-bottom: 4px; }
   .hw-rows .row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
   .hw-rows .row:first-child, .hw-rows .eyebrow + .row { border-top: 0; }
   .hw-rows .habit { border-top: 0; flex: 1; }
-  @media (max-width: 520px) { .tabs .tab { flex: 1 1 auto; font-size: 9px; letter-spacing: -0.03em; } .tabs .tab svg { width: 20px; height: 20px; } }
-  @media (max-width: 640px) { .reminder { padding: 0 16px; margin-top: 16px; } }
   .repeat { list-style: none; padding: 6px 18px; margin-bottom: 8px; }
   .repeat li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
   .repeat li:first-child { border-top: 0; }
@@ -420,9 +439,7 @@
   .task p { color: var(--muted); font-size: 14px; }
 
   /* ── Mobile ── */
-  @media (min-width: 961px) { .topbar-inner { max-width: 1140px; } }
-  @media (max-width: 1130px) { .tab { padding: 6px 8px; font-size: 13px; } }
-  @media (max-width: 960px) {
+  @media (max-width: 720px) {
     /* backdrop-filter would make the header the containing block for the fixed tab bar */
     .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
     .topbar-inner { padding: 12px 16px; }
@@ -437,10 +454,10 @@
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
     }
-    .tab { flex-direction: column; gap: 3px; padding: 6px 0; font-size: 10px; letter-spacing: -0.02em; flex: 1; min-width: 0; white-space: nowrap; border-radius: 10px; }
-    .tab .long { display: none; }
-    .tab .short { display: inline; }
+    .tab { flex-direction: column; gap: 3px; padding: 6px 0; font-size: 11px; flex: 1; min-width: 0; white-space: nowrap; border-radius: 10px; }
     .tab svg { display: block; }
+    .tab { position: relative; }
+    .badge { position: absolute; top: 0; left: 50%; margin-left: 6px; }
     .tab[aria-current="page"] { background: none; color: var(--accent); }
     .tab:hover { background: none; }
     main { padding: 24px 16px calc(96px + env(safe-area-inset-bottom)); }
@@ -464,63 +481,53 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#lessons">Español<span>.</span><i class="flag" aria-hidden="true">🇪🇸</i></a>
+    <a class="brand" href="#today">Español<span>.</span><i class="flag" aria-hidden="true">🇪🇸</i></a>
     <nav class="tabs" aria-label="Sections">
-      <a class="tab" href="#lessons" data-tab="lessons">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5Z"/><path d="M19 19v3H6.5"/></svg>
-        Lessons</a>
-      <a class="tab" href="#vocab" data-tab="vocab">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
-        <span class="long">Vocabulary</span><span class="short">Vocab</span></a>
-      <a class="tab" href="#natural" data-tab="natural">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
-        Natural</a>
-      <a class="tab" href="#verbs" data-tab="verbs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>
-        Verbs</a>
-      <a class="tab" href="#grammar" data-tab="grammar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg>
-        Grammar</a>
-      <a class="tab" href="#cards" data-tab="cards">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg>
-        <span class="long">Flashcards</span><span class="short">Cards</span></a>
-      <a class="tab" href="#book" data-tab="book">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 19.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-4" fill="none"/></svg>
-        Book</a>
-      <a class="tab" href="#quiz" data-tab="quiz">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>
-        Quiz</a>
-      <a class="tab" href="#reading" data-tab="reading">
+      <a class="tab" href="#today" data-tab="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.5V6M16 2.5V6"/></svg>
+        Today<b class="badge" id="due" hidden></b></a>
+      <a class="tab" href="#speak" data-tab="speak">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg>
+        Speak</a>
+      <a class="tab" href="#study" data-tab="study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg>
+        Study</a>
+      <a class="tab" href="#reference" data-tab="reference">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5V5.5Z"/><path d="M12 6v13.5"/></svg>
-        Reading</a>
-      <a class="tab" href="#notes" data-tab="notes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        Notes</a>
-      <a class="tab" href="#practice" data-tab="practice">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
-        Practice</a>
+        Reference</a>
+      <a class="tab" href="#more" data-tab="more">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg>
+        More</a>
     </nav>
   </div>
 </header>
 
-<div class="reminder" id="reminder" hidden></div>
 <main>
+  <nav class="subnav" id="subnav" aria-label="Pages" hidden></nav>
 
-  <!-- Lessons -->
-  <section class="view" id="view-lessons">
-    <div class="view-head"><h1>Lessons</h1></div>
-    <div class="stats">
-      <div class="stat panel"><b id="st-words">0</b><span>words &amp; phrases</span></div>
-      <div class="stat panel"><b id="st-learned">0</b><span>learned</span></div>
-      <div class="stat panel"><b id="st-streak">0</b><span>practice this week</span></div>
-    </div>
-    <div class="plan panel" id="plan"></div>
-    <div id="lesson-list"></div>
+  <!-- Today, and any one lesson -->
+  <section class="view" id="view-today"></section>
+
+  <!-- Drive drill -->
+  <section class="view" id="view-drive" hidden>
+    <h1 class="sr">Drive</h1>
+    <div class="controls"><div class="chips" id="dr-src"></div></div>
+    <div id="dr-area"></div>
+  </section>
+
+  <section class="view" id="view-corrections" hidden>
+    <h1 class="sr">Corrections</h1>
+    <div id="c-list"></div>
+  </section>
+
+  <section class="view" id="view-topics" hidden>
+    <h1 class="sr">Topics</h1>
+    <div id="t-list"></div>
   </section>
 
   <!-- Vocabulary -->
   <section class="view" id="view-vocab" hidden>
-    <div class="view-head"><h1>Vocabulary</h1></div>
+    <h1 class="sr">Vocabulary</h1>
     <div class="controls">
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -533,7 +540,7 @@
 
   <!-- Flashcards -->
   <section class="view" id="view-cards" hidden>
-    <div class="view-head"><h1>Flashcards</h1></div>
+    <h1 class="sr">Flashcards</h1>
     <div class="controls">
       <div class="chips" id="fc-decks"></div>
       <div class="chips" id="fc-dir"></div>
@@ -543,25 +550,25 @@
 
   <!-- Natural phrasing flagged by the tutor -->
   <section class="view" id="view-natural" hidden>
-    <div class="view-head"><h1>Natural</h1><div class="chips" id="n-actions"></div></div>
+    <div class="view-head"><h1 class="sr">Natural</h1><div class="chips" id="n-actions"></div></div>
     <ul class="vlist panel" id="n-list"></ul>
   </section>
 
   <!-- Flashcard book -->
   <section class="view" id="view-book" hidden>
-    <div class="view-head"><h1>Book</h1><div class="chips" id="b-actions"></div></div>
+    <div class="view-head"><h1 class="sr">Book</h1><div class="chips" id="b-actions"></div></div>
     <ul class="vlist panel" id="b-list"></ul>
   </section>
 
   <!-- Quiz -->
   <section class="view" id="view-quiz" hidden>
-    <div class="view-head"><h1>Quiz</h1></div>
+    <h1 class="sr">Quiz</h1>
     <div class="quiz-wrap" id="quiz-area"></div>
   </section>
 
   <!-- Grammar -->
   <section class="view" id="view-verbs" hidden>
-    <div class="view-head"><h1>Verbs</h1></div>
+    <h1 class="sr">Verbs</h1>
     <h2 class="first">Tenses</h2>
     <div id="vb-tenses"></div>
     <h2>Stem-changing verbs</h2>
@@ -576,24 +583,25 @@
     <ul class="vlist panel" id="vb-list"></ul>
   </section>
   <section class="view" id="view-grammar" hidden>
-    <div class="view-head"><h1>Grammar</h1></div>
+    <h1 class="sr">Grammar</h1>
     <div id="g-list"></div>
   </section>
 
   <!-- Homework help -->
   <section class="view" id="view-homework" hidden>
+    <a class="back" href="#today" id="hw-back"></a>
     <div class="view-head"><h1 id="hw-title"></h1></div>
     <div id="hw-list"></div>
   </section>
 
   <!-- Reading -->
   <section class="view" id="view-reading" hidden>
-    <div class="view-head"><h1>Reading</h1></div>
+    <h1 class="sr">Reading</h1>
     <div id="r-list"></div>
   </section>
 
   <section class="view" id="view-notes" hidden>
-    <div class="view-head"><h1>Notes</h1><button class="btn" data-notes="copy" id="nt-copy">Copy all</button></div>
+    <div class="view-head"><h1 class="sr">Notes</h1><button class="btn" data-notes="copy" id="nt-copy">Copy all</button></div>
     <form class="panel n-form" id="nt-form">
       <textarea id="nt-text" rows="3" placeholder="Note"></textarea>
       <button class="btn primary" type="submit">Add</button>
@@ -601,10 +609,22 @@
     <ul class="n-list" id="nt-list"></ul>
   </section>
 
+  <section class="view" id="view-watch" hidden>
+    <h1 class="sr">Watch</h1>
+    <div class="channels" id="p-channels"></div>
+    <h2>While you watch</h2>
+    <div class="tasks" id="p-tasks"></div>
+    <h2>Also suggested</h2>
+    <div class="panel" style="padding: 8px 20px"><div class="link-list" id="p-extra"></div></div>
+    <h2>From your tutor</h2>
+    <div class="panel" style="padding: 20px">
+      <div class="quote">Frequency &gt; duration.<small>15–20 minutes, five days a week.</small></div>
+    </div>
+  </section>
+
   <!-- Practice -->
   <section class="view" id="view-practice" hidden>
-    <div class="view-head"><h1>Practice</h1></div>
-
+    <h1 class="sr">Practice</h1>
     <h2 style="margin-top:0">Repeat</h2>
     <ul class="ex repeat panel" id="p-repeat"></ul>
 
@@ -617,18 +637,14 @@
       <ul class="habits" id="p-habits"></ul>
     </div>
 
-    <h2>Watch</h2>
-    <div class="channels" id="p-channels"></div>
+    <h2>Challenges</h2>
+    <div class="panel" style="padding: 4px 20px"><ul class="habits hw-rows" id="p-challenges"></ul></div>
 
-    <h2>While you watch</h2>
-    <div class="tasks" id="p-tasks"></div>
-
-    <h2>Also suggested</h2>
-    <div class="panel" style="padding: 8px 20px"><div class="link-list" id="p-extra"></div></div>
-
-    <h2>From your tutor</h2>
-    <div class="panel" style="padding: 20px">
-      <div class="quote">Frequency &gt; duration.<small>15–20 minutes, five days a week.</small></div>
+    <h2>Progress</h2>
+    <div class="stats">
+      <div class="stat panel"><b id="st-words">0</b><span>words &amp; phrases</span></div>
+      <div class="stat panel"><b id="st-learned">0</b><span>learned</span></div>
+      <div class="stat panel"><b id="st-streak">0</b><span>practice this week</span></div>
     </div>
 
     <div id="p-done" hidden>
@@ -665,7 +681,7 @@ const LESSONS = [
       { es: 'llegar a la cima', kind: 'phrase', en: 'to reach the top; to achieve success' },
       { es: 'ponerse en contacto', kind: 'phrase', en: 'to get in touch; to contact' },
     ],
-    grammar: ['enlazar', 'edad', 'preterito', 'concordancia', 'variedades', 'perifrasis', 'cortesia'],
+    grammar: ['preterito', 'edad', 'enlazar', 'concordancia', 'variedades', 'perifrasis', 'cortesia'],
     corrections: [
       ['Trabajé en finanzas durante diez y cinco años.', 'Trabajé en finanzas durante quince años.', '15 is one word: quince.', 'I worked in finance for fifteen years.'],
       ['los gentes', 'la gente', 'gente is singular.', 'people'],
@@ -709,7 +725,7 @@ const LESSONS = [
       { es: 'nos va bien', kind: 'phrase', en: 'we’re doing well' },
       { es: 'les va muy bien', kind: 'phrase', en: 'they’re doing very well' },
     ],
-    grammar: ['hace', 'preterito', 'futuro', 'gustar', 'irbien', 'edad'],
+    grammar: ['gustar', 'hace', 'irbien', 'preterito', 'futuro', 'edad'],
     corrections: [
       ['Gracias por la planear.', 'Gracias por planear.', 'No article before a verb.', 'Thank you for planning.'],
       ['Sí, vive en el norte de Boston.', 'Sí, vivo en el norte de Boston.', 'yo → vivo.', 'Yes, I live north of Boston.'],
@@ -1733,6 +1749,23 @@ const GRAMMAR = [
   },
 ];
 
+// Drive drill: [spanish, english] lines for a lesson, spoken in English and answered in Spanish. English is recorded too (generate_audio.py).
+const DRIVE_SAYS = { good: '¡Muy bien!', almost: 'Casi. Repite:', listen: 'Escucha y repite:' };
+function driveLines(l) {
+  const out = [], seen = new Set();
+  const add = (es, en) => {
+    en = en.replace(/\s*\([^)]*\)/g, '').replace(/ \/ /g, ' or ').trim();
+    if (!en || seen.has(es) || /…./.test(es) || /[.?!:]\s+\S/.test(es) || /[.?!]\s+\S/.test(en)) return;
+    seen.add(es); out.push([es, en]);
+  };
+  l.words.filter(w => w.natural).forEach(w => add(w.es, w.en.split(';')[0]));
+  (l.corrections || []).forEach(c => add(c[1], c[3]));
+  l.words.filter(w => w.kind === 'phrase' && !w.natural).forEach(w => add(w.es, w.en.split(';')[0]));
+  (l.notes || []).forEach(n => add(n[0], n[1]));
+  (l.grammar || []).slice(0, 2).forEach(id => GRAMMAR.find(g => g.id === id).examples.forEach(e => add(e[0], e[1])));
+  return out;
+}
+
 const CHANNELS = [
   { name: 'Dreaming Spanish', kind: 'Comprehensible input', q: 'Dreaming Spanish superbeginner', text: 'Superbeginner and Beginner levels. Stories told with live drawings, no translation.' },
   { name: 'Easy Spanish', kind: 'Street interviews', q: 'Easy Spanish', text: 'Native speakers in Spain and Latin America, with Spanish and English subtitles.' },
@@ -1766,25 +1799,37 @@ const HABITS = [
 ];
 const PRACTICE_TARGET = 5;
 
-// Tutor's 8-week reactivation program. Weeks run Monday–Sunday; week 1 holds the first lesson.
-const PLAN_START = '2026-10-26';
-const PLAN = [
-  { title: 'Getting Spanish back', goal: 'Recover the language you already know.',
-    challenge: 'Speak about yourself for two minutes, with support but without reading.',
-    weeks: [['Who I am today', 'soy, vivo, estudio, trabajo, tengo, quiero'],
-            ['My everyday life', 'daily activities, frequency, questions, likes']] },
-  { title: 'Spanish for real life', goal: 'Understand people and get things done.',
-    challenge: 'Manage three everyday situations without switching to English.',
-    weeks: [['Getting around Puerto Rico', 'hay, está, necesito, busco, ¿dónde…?'],
-            ['Restaurants and everyday encounters', 'quisiera, ¿me puede…?, prices, requests']] },
-  { title: 'Telling your story', goal: 'Move beyond isolated sentences.',
-    challenge: 'Explain why you decided to change careers and describe an important experience.',
-    weeks: [['Experiences and travels', 'past events, common irregular verbs'],
-            ['Changing careers', 'before / now, reasons, intentions and plans']] },
-  { title: 'From answers to conversations', goal: 'Become a more independent speaker.',
-    challenge: 'A five-minute guided conversation and a Puerto Rico role-play.',
-    weeks: [['Talking with other people', 'opinions, clarification, reactions, reformulation'],
-            ['Putting everything together', 'integrated conversations, progress check']] },
+// Speaking challenges from the tutor's program (saved by index in es.challenges).
+const CHALLENGES = [
+  'Speak about yourself for two minutes, with support but without reading.',
+  'Manage three everyday situations without switching to English.',
+  'Explain why you decided to change careers and describe an important experience.',
+  'A five-minute guided conversation and a Puerto Rico role-play.',
+];
+
+// Topics page: what the lessons keep returning to. items are Spanish strings already on the site (words, corrections, notes or grammar examples).
+const TOPICS = [
+  { id: 'rutina', title: 'Daily routine', grammar: ['reflexivos', 'soler', 'horas', 'momentos', 'ponersea', 'stem-ie'], items: [
+    'despertarse', 'levantarse', 'ducharse', 'vestirse', 'cambiarse', 'desayunar', 'almorzar', 'merendar', 'cenar', 'acostarse', 'relajarse', 'descansar', 'soler', 'siesta', 'tomar una siesta', 'bagel', 'queso crema', 'barrita',
+    'por la mañana', 'por la tarde', 'por la noche', 'nada más levantarme', 'justo a tiempo', 'saco la basura', 'saco al perro a pasear', 'le doy la comida a mi perro', 'me pongo a leer un libro', 'me pongo a ver la tele', 'luego me relajo un poco', 'me voy a la cama',
+    'Yo me despierto, yo me levanto.', 'Yo me visto.', 'Me acuesto a las diez, pero leo hasta las doce.', 'Suelo desayunar a las siete.', '¿A qué hora sueles cenar?'] },
+  { id: 'antes', title: 'Before and now', grammar: ['imperfecto', 'antesahora', 'preterito', 'hace'], items: [
+    'antes…, pero ahora…', 'solía', '¡qué cambio!', 'hace tres semanas',
+    'Antes tenía muchas reuniones, pero ahora no tengo nada.', 'Antes trabajaba en una oficina, pero ahora trabajo desde casa.', 'Antes tenía poco tiempo, pero ahora estoy más tranquilo.', 'Antes me levantaba a las seis.', 'Después del trabajo, me cambiaba de ropa.', 'Pasaba por el parque cuando empezó a llover.', 'Sí, no sé qué día fue, porque fue un día de vacaciones.'] },
+  { id: 'trabajo', title: 'Work and career', grammar: ['preterito', 'tenerque', 'poco', 'antesahora'], items: [
+    '¿a qué te dedicas?', 'dedicarse', 'trabajo', 'cambio de profesión', 'retos', 'psicoterapeuta', 'psicoterapia', 'fisioterapia', 'máster', 'doctorado', 'beca', 'pasantía', 'reunión', 'tema', 'organizado', 'antes de ir a trabajar',
+    'Trabajé en finanzas durante quince años.', 'De mi vida actual me gusta mi cambio de profesión y los nuevos retos que ello supone.', 'Hoy tengo pocas reuniones.'] },
+  { id: 'familia', title: 'Family', grammar: ['edad', 'gustar', 'irbien', 'reflexivos'], items: [
+    'hijas', 'nombre', 'llevar', 'quedar con', 'les va muy bien', 'le va bien', 'llevo a mis hijas a la escuela',
+    'Lila tiene nueve años y Ada tiene trece años.', 'A mis hijas les gusta nadar.', 'A Lila le gusta jugar en la playa.', 'A Lila le va bien en la escuela.', 'Les va muy bien, la verdad.', 'Mis hijas suelen levantarse tarde.', 'Todos los días se despierta con mi esposa.', 'Ella no queda con amigos.'] },
+  { id: 'tiempo', title: 'Weather and where I live', grammar: ['tiempo', 'conectores'], items: [
+    'hace frío', 'hace calor', 'hace veinte grados', 'está nublado', 'está soleado', 'está lloviendo', 'llueve', 'nieva', 'lluvioso', 'temperatura', 'grados', 'hielo', 'mar', 'playa', 'pueblo',
+    'Hace un poco de frío.', 'Sí, vivo en el norte de Boston.', 'En un pequeño pueblo llamado Swampscott.', 'Cerca del mar.', 'Hoy está nublado. Sin embargo, no hace frío.'] },
+  { id: 'gustos', title: 'Likes and free time', grammar: ['gustar', 'comparativos', 'conectores'], items: [
+    'me gusta mucho', 'me gusta bastante', 'no me gusta nada', 'nos gusta', 'muchísimo', 'hacer deporte', 'salir de marcha', 'me encuentro con mis amigos', 'documental', 'torneo', 'sevillanas', 'vacaciones',
+    'Me gustan las películas españolas.', 'Me gustan el chino, el español y el inglés.', 'Juego béisbol y mis amigos hablan español en la liga.', 'Jugué un poco al hockey sobre hielo.', 'Por la noche prefiero estudiar.'] },
+  { id: 'charla', title: 'Keeping a conversation going', grammar: ['irbien', 'cortesia', 'conectores'], items: [
+    '¿cómo te va?', '¿cómo va todo?', 'me va bien', 'te va a ir muy bien', '¡no me digas!', '¡anda!', '¡vaya!', 'la verdad es que…', 'claro que sí', 'vale', 'no te preocupes', 'depende del día', 'a mí también', 'a mí tampoco', 'por tanto', 'Un poco cansado.'] },
 ];
 
 /* ════════════════════════════════════════════
@@ -1807,7 +1852,8 @@ const ICON = {
 };
 
 const ALL = [...LESSONS, ...SETS, ...BOOKS].flatMap(l => l.words.map(w => ({ kind: 'word', ...w, lesson: l.id })));
-const DECKS = [...LESSONS.map(l => [l.id, 'Lección ' + l.n]), ...SETS.map(s => [s.id, s.title]), ...BOOKS.filter(b => b.words.length).map(b => [b.id, b.title])];
+const LATEST = LESSONS[LESSONS.length - 1];
+const DECKS = [...[...LESSONS].reverse().map(l => [l.id, 'Lección ' + l.n]), ...SETS.map(s => [s.id, s.title]), ...BOOKS.filter(b => b.words.length).map(b => [b.id, b.title])];
 const primary = w => w.en.split(';')[0].trim();
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const clean = s => fold(s).replace(/[¿?¡!.,]/g, '').replace(/\s+/g, ' ').trim();
@@ -1843,7 +1889,7 @@ function toggleBook(es) {
 function toggleLearned(es) {
   learned.has(es) ? learned.delete(es) : learned.add(es);
   store.set('es.learned', [...learned]);
-  renderLessons(); renderVocab(); renderBook(); renderNatural(); renderVerbList(); renderReading(); renderStats();
+  renderToday(); renderVocab(); renderBook(); renderNatural(); renderVerbList(); renderReading(); renderStats();
 }
 
 /* ── Speech ── recorded clips (generate_audio.py), browser voice only for text without a clip yet */
@@ -1899,51 +1945,53 @@ function speak(text, onEnd, fromLoop) {
 const sayBtn = (text, label = 'Listen') => `<button class="icon-btn" data-say="${esc(text)}" aria-label="${label}">${ICON.speak}</button>`;
 
 /* ── Routing ── */
-const TABS = ['lessons', 'vocab', 'natural', 'verbs', 'cards', 'book', 'quiz', 'grammar', 'reading', 'notes', 'practice', 'homework'];
-let current = null;
-function go(tab) {
-  if (!TABS.includes(tab)) tab = 'lessons';
+const GROUPS = {
+  today: [['today', 'Today']],
+  speak: [['drive', 'Drive'], ['natural', 'Natural'], ['corrections', 'Corrections'], ['practice', 'Practice']],
+  study: [['cards', 'Flashcards'], ['vocab', 'Vocabulary'], ['book', 'Book'], ['quiz', 'Quiz']],
+  reference: [['verbs', 'Verbs'], ['grammar', 'Grammar']],
+  more: [['topics', 'Topics'], ['reading', 'Reading'], ['notes', 'Notes'], ['watch', 'Watch']],
+};
+const groupOf = v => v === 'homework' ? 'today' : Object.keys(GROUPS).find(g => GROUPS[g].some(([k]) => k === v));
+let current = null, lessonId = LATEST.id;
+// a hash is a group (#speak opens its first page), a page (#quiz), a lesson (#l5) or the homework help page
+function go(hash) {
+  let tab = hash;
+  if (LESSONS.some(l => l.id === hash)) { lessonId = hash; tab = 'today'; }
+  else {
+    if (GROUPS[tab]) tab = GROUPS[tab][0][0];
+    if (!groupOf(tab)) tab = hash = 'today';
+    if (tab === 'today') lessonId = LATEST.id;
+  }
+  if (tab !== 'drive') driveStop();
   current = tab;
   if (loopText) speak(null);
+  if (tab === 'today') renderToday();
+  const g = groupOf(tab);
   document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + tab);
-  document.querySelectorAll('.tab').forEach(a => a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'));
-  if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab);
+  document.querySelectorAll('.tab').forEach(a => a.setAttribute('aria-current', a.dataset.tab === g ? 'page' : 'false'));
+  $('#subnav').hidden = GROUPS[g].length < 2;
+  $('#subnav').innerHTML = GROUPS[g].map(([k, t]) => `<a href="#${k}" aria-current="${k === tab ? 'page' : 'false'}">${t}</a>`).join('');
+  if (location.hash.slice(1) !== hash) history.replaceState(null, '', '#' + hash);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => go(location.hash.slice(1)));
 
-/* ── Plan ── */
-const weekOf = d => Math.floor((new Date(d + 'T12:00') - new Date(PLAN_START + 'T12:00')) / 864e5 / 7) + 1;
+/* ── Challenges ── */
 let challenges = new Set(store.get('es.challenges', []));
-// a lesson's task that is also in the banner shares the banner task's check
-const hwKey = k => { const i = REMINDER.tasks.findIndex(t => t.same === k); return i < 0 ? k : 'due:' + i; };
-let homework = new Set(store.get('es.homework', []).map(hwKey));
-let planStage = null;
-function renderPlan() {
-  const live = weekOf(dayKey(new Date()));
-  if (planStage === null) planStage = Math.floor((Math.min(8, Math.max(1, live)) - 1) / 2);
-  const st = PLAN[planStage], first = planStage * 2 + 1;
-  $('#plan').innerHTML = `
-    <div class="plan-weeks">${Array.from({ length: 8 }, (_, i) => {
-      const n = i + 1, cls = n === live ? ' now' : n < live ? ' past' : '';
-      return `<button class="pw${cls}" data-stage="${i >> 1}" aria-pressed="${(i >> 1) === planStage}" aria-label="Week ${n}">${n}</button>`;
-    }).join('')}</div>
-    <div class="eyebrow">Weeks ${first}–${first + 1}</div>
-    <h3>${st.title}</h3>
-    <div class="meta">${st.goal}</div>
-    <ul class="plan-list">${st.weeks.map(([focus, lang], i) => {
-      const n = first + i, ls = LESSONS.filter(l => weekOf(l.date) === n);
-      return `<li class="${n === live ? 'now' : ''}"><span class="wk">Week ${n}</span>
-        <b>${focus}${ls.map(l => `<a class="lnk" href="#lessons" data-lesson="${l.id}">Lección ${l.n}</a>`).join('')}</b><i>${lang}</i></li>`;
-    }).join('')}</ul>
-    <div class="label">Challenge</div>
-    <button class="habit" data-challenge="${planStage}" aria-pressed="${challenges.has(planStage)}"><span class="check">${ICON.check}</span><span>${st.challenge}</span></button>`;
+function renderChallenges() {
+  $('#p-challenges').innerHTML = CHALLENGES.map((c, i) => `<li><button class="habit" data-challenge="${i}" aria-pressed="${challenges.has(i)}"><span class="check">${ICON.check}</span><span>${c}</span></button></li>`).join('');
 }
 function toggleChallenge(i) {
   challenges.has(i) ? challenges.delete(i) : challenges.add(i);
   store.set('es.challenges', [...challenges]);
-  renderPlan();
+  renderChallenges();
 }
+
+/* ── Homework ── */
+// a lesson's task that is also in REMINDER shares that task's check
+const hwKey = k => { const i = REMINDER.tasks.findIndex(t => t.same === k); return i < 0 ? k : 'due:' + i; };
+let homework = new Set(store.get('es.homework', []).map(hwKey));
 
 /* ── Lessons ── */
 const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
@@ -1953,48 +2001,86 @@ function renderStats() {
   $('#st-streak').textContent = `${weekDays()}/${PRACTICE_TARGET}`;
 }
 const hwRow = (key, t) => `<div class="row"><button class="habit" data-hw="${key}" aria-pressed="${homework.has(key)}"><span class="check">${ICON.check}</span><span>${t.t}</span></button>${t.url ? `<a class="icon-btn" href="${t.url}"${t.url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} aria-label="Open">${t.url[0] === '#' ? ICON.next : ICON.out}</a>` : ''}</div>`;
-function renderReminder() {
-  const due = REMINDER.tasks.map((t, i) => ['due:' + i, t]).filter(([k]) => !homework.has(k));
-  const el = $('#reminder');
-  el.hidden = !due.length;
-  el.innerHTML = `<div class="panel hw-rows"><div class="eyebrow">${REMINDER.title}</div>${due.map(([k, t]) => hwRow(k, t)).join('')}</div>`;
-  // finished tasks, most recently checked first
-  const all = new Map([
-    ...LESSONS.flatMap(l => (l.homework ? l.homework.tasks : []).map((t, i) => [l.id + ':' + i, { t, url: l.homework.url }])),
-    ...REMINDER.tasks.map((t, i) => ['due:' + i, t]),
-  ]);
-  const done = [...homework].reverse().filter(k => all.has(k));
+const hwAll = () => new Map([
+  ...LESSONS.flatMap(l => (l.homework ? l.homework.tasks : []).map((t, i) => [l.id + ':' + i, { t, url: l.homework.url }])),
+  ...REMINDER.tasks.map((t, i) => ['due:' + i, t]),
+]);
+const hwDue = () => REMINDER.tasks.map((t, i) => 'due:' + i).filter(k => !homework.has(k));
+function renderHomework() {
+  const n = hwDue().length, done = [...homework].reverse().filter(k => hwAll().has(k)); // most recently checked first
+  $('#due').hidden = !n; $('#due').textContent = n;
   $('#p-done').hidden = !done.length;
-  $('#p-done-list').innerHTML = done.map(k => hwRow(k, all.get(k))).join('');
+  $('#p-done-list').innerHTML = done.map(k => hwRow(k, hwAll().get(k))).join('');
 }
-function renderLessons() {
-  $('#lesson-list').innerHTML = [...LESSONS].reverse().map(l => {
-    const ws = ALL.filter(w => w.lesson === l.id);
-    const done = ws.filter(w => learned.has(w.es)).length;
-    const chips = list => list.map(w => `<button class="say-chip${learned.has(w.es) ? ' learned' : ''}" data-say="${esc(w.es)}">${w.es}</button>`).join('');
-    const words = ws.filter(w => w.kind === 'word'), phrases = ws.filter(w => w.kind === 'phrase' && !w.natural), natural = ws.filter(w => w.natural);
-    const gram = (l.grammar || []).map(id => GRAMMAR.find(g => g.id === id)).filter(Boolean);
-    return `<article class="lesson panel" id="lesson-${l.id}">
-      <div class="lesson-head">
-        <div><div class="eyebrow">Lección ${l.n} · Week ${weekOf(l.date)}</div><h3>${l.title}</h3><div class="meta">${fmtDate(l.date)} · ${l.minutes} min</div></div>
-        <div class="ring" style="--p:${done / ws.length}" title="${done} of ${ws.length} learned"><span>${done}/${ws.length}</span></div>
-      </div>
-      ${l.homework ? `<div class="lesson-block"><div class="label">Homework</div>${l.homework.url ? `<div class="link-list"><a class="link-row" href="${l.homework.url}"${l.homework.url[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${l.homework.url[0] === '#' ? ICON.next : ICON.out}<span>${l.homework.title}</span></a></div>` : ''}
-        ${l.homework.tasks.map((t, i) => `<button class="habit" data-hw="${hwKey(l.id + ':' + i)}" aria-pressed="${homework.has(hwKey(l.id + ':' + i))}"><span class="check">${ICON.check}</span><span>${t}</span></button>`).join('')}</div>` : ''}
-      ${words.length ? `<div class="lesson-block"><div class="label">Vocabulary</div><div class="chips">${chips(words)}</div></div>` : ''}
-      ${phrases.length ? `<div class="lesson-block"><div class="label">Expressions</div><div class="chips">${chips(phrases)}</div></div>` : ''}
-      ${natural.length ? `<div class="lesson-block"><div class="label">Natural</div><div class="chips">${chips(natural)}</div></div>` : ''}
-      ${(l.notes || []).length ? `<div class="lesson-block"><div class="label">Notes</div><ul class="ex">${l.notes.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul></div>` : ''}
-      ${(l.corrections || []).length ? `<div class="lesson-block"><div class="label">Corrections</div><ul class="fixes">${l.corrections.map(([, fix, why, en]) => `<li><div class="fix">${sayBtn(fix)}<span>${fix}</span></div><div class="en">${en}</div><small>${why}</small></li>`).join('')}</ul></div>` : ''}
-      ${gram.length ? `<div class="lesson-block"><div class="label">Grammar</div><div class="link-list">${gram.map(g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`).join('')}</div></div>` : ''}
-      ${l.pictures ? `<div class="lesson-block"><div class="label">Picture cards</div><figure class="pics"><a href="${l.pictures.blank}" target="_blank" rel="noopener"><img src="${l.pictures.blank}" alt="${l.pictures.title}" data-src="${l.pictures.src}" data-blank="${l.pictures.blank}" loading="lazy"></a><figcaption><button class="btn" data-pics>Show words</button>${l.pictures.deck ? `<button class="btn" data-study="${l.pictures.deck}">Flashcards</button>` : ''}<a href="${l.pictures.url}" target="_blank" rel="noopener">${l.pictures.title}</a></figcaption></figure></div>` : ''}
-      ${l.materials.length ? `<div class="lesson-block"><div class="label">Materials</div><div class="link-list">${l.materials.map(m => `<a class="link-row" href="${m.file}" target="_blank" rel="noopener">${/^https?:/.test(m.file) ? ICON.out : ICON.doc}<span>${m.title}</span></a>`).join('')}</div></div>` : ''}
-      <div class="lesson-actions">
-        <button class="btn primary" data-study="${l.id}">Flashcards</button>
-        <button class="btn" data-quiz="${l.id}">Quiz</button>
-      </div>
-    </article>`;
-  }).join('');
+
+// Four steps per lesson: say it, words, grammar, homework. Checks are kept in es.steps as '<lesson>:<step>'.
+let steps = new Set(store.get('es.steps', []));
+let openStep = {}; // lesson id → step the reader opened ('' = all closed)
+const sayRow = (es, en, note) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div>${note ? `<small>${note}</small>` : ''}</div><button class="icon-btn" data-loop="${esc(es)}" aria-pressed="${loopText === es}" aria-label="Repeat">${ICON.loop}</button></li>`;
+const sayList = rows => `<ul class="ex repeat">${rows.map(x => sayRow(...x)).join('')}</ul>`;
+const plain = w => [w.es, w.en.replace(/;\s*/g, '; ')];
+const topicLink = g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`;
+function lessonSteps(l) {
+  const ws = ALL.filter(w => w.lesson === l.id);
+  const natural = ws.filter(w => w.natural).map(plain), fixes = (l.corrections || []).map(([, fix, why, en]) => [fix, en, why]);
+  const phrases = ws.filter(w => w.kind === 'phrase' && !w.natural).map(plain), words = ws.filter(w => w.kind === 'word');
+  const say = [...natural, ...fixes];
+  const gram = (l.grammar || []).map(id => GRAMMAR.find(g => g.id === id)).filter(Boolean);
+  const latest = l === LATEST;
+  const own = (l.homework ? l.homework.tasks : []).map((t, i) => hwKey(l.id + ':' + i));
+  const hw = [...new Set(latest ? [...hwDue(), ...own] : own)];
+  const out = [{ id: 'say', title: 'Say it', sub: `${say.length} sentences`, body: `
+    ${sayList(say)}
+    ${phrases.length ? `<details class="more" data-more="${l.id}:phrases"><summary>Expressions · ${phrases.length}</summary>${sayList(phrases)}</details>` : ''}
+    ${(l.notes || []).length ? `<details class="more" data-more="${l.id}:notes"><summary>Class notes · ${l.notes.length}</summary>${sayList(l.notes)}</details>` : ''}
+    <div class="lesson-actions"><button class="btn primary" data-drill="${l.id}">Drive</button></div>` },
+  { id: 'words', title: 'Words', sub: `${ws.filter(w => learned.has(w.es)).length} of ${ws.length} learned`, body: `
+    <div class="chips">${words.map(w => `<button class="say-chip${learned.has(w.es) ? ' learned' : ''}" data-say="${esc(w.es)}">${w.es}</button>`).join('')}</div>
+    <div class="lesson-actions"><button class="btn primary" data-study="${l.id}">Flashcards</button><button class="btn" data-quiz="${l.id}">Quiz</button></div>` }];
+  if (gram.length) out.push({ id: 'grammar', title: gram[0].en, sub: gram[0].es, body: `${grammarBody(gram[0])}
+    ${gram.length > 1 ? `<details class="more" data-more="${l.id}:grammar"><summary>Also in this lesson · ${gram.length - 1}</summary><div class="link-list">${gram.slice(1).map(topicLink).join('')}</div></details>` : ''}` });
+  if (hw.length) out.push({ id: 'hw', title: 'Homework', sub: `${hw.filter(k => homework.has(k)).length} of ${hw.length} done`, done: hw.every(k => homework.has(k)), body: `
+    <div class="hw-rows">${hw.map(k => hwRow(k, hwAll().get(k))).join('')}</div>` });
+  return out;
+}
+function renderToday() {
+  const l = LESSONS.find(x => x.id === lessonId), latest = l === LATEST;
+  const ss = lessonSteps(l), isDone = x => x.id === 'hw' ? x.done : steps.has(l.id + ':' + x.id);
+  const open = openStep[l.id] !== undefined ? openStep[l.id] : (ss.find(x => !isDone(x)) || { id: '' }).id;
+  const unfolded = new Set([...document.querySelectorAll('#view-today details[open]')].map(d => d.dataset.more));
+  const rest = [...LESSONS].reverse().filter(x => x !== l && (latest || x !== LATEST));
+  const extra = (l.pictures ? `<figure class="pics"><a href="${l.pictures.blank}" target="_blank" rel="noopener"><img src="${l.pictures.blank}" alt="${l.pictures.title}" data-src="${l.pictures.src}" data-blank="${l.pictures.blank}" loading="lazy"></a><figcaption><button class="btn" data-pics>Show words</button>${l.pictures.deck ? `<button class="btn" data-study="${l.pictures.deck}">Flashcards</button>` : ''}<a href="${l.pictures.url}" target="_blank" rel="noopener">${l.pictures.title}</a></figcaption></figure>` : '')
+    + (l.materials.length ? `<div class="link-list">${l.materials.map(m => `<a class="link-row" href="${m.file}" target="_blank" rel="noopener">${/^https?:/.test(m.file) ? ICON.out : ICON.doc}<span>${m.title}</span></a>`).join('')}</div>` : '');
+  $('#view-today').innerHTML = `
+    ${latest ? '' : `<a class="back" href="#today">${ICON.prev}Today</a>`}
+    <div class="today-head"><div><div class="eyebrow">Lección ${l.n}</div><h1>${l.title}</h1><div class="meta">${fmtDate(l.date)}</div></div></div>
+    ${ss.map((x, i) => `<div class="step panel${x.id === open ? ' open' : ''}${isDone(x) ? ' done' : ''}">
+      <div class="step-head"><button class="step-open" data-step="${x.id}" aria-expanded="${x.id === open}"><i>${i + 1}</i><span>${x.title}<small>${x.sub}</small></span>${ICON.chev}</button>
+        ${x.id === 'hw' ? `<span class="check" aria-pressed="${x.done}">${ICON.check}</span>` : `<button class="check" data-stepdone="${x.id}" aria-pressed="${isDone(x)}" aria-label="Done">${ICON.check}</button>`}</div>
+      ${x.id === open ? `<div class="step-body">${x.body}</div>` : ''}
+    </div>`).join('')}
+    ${extra ? `<h2>Materials</h2><div class="panel" style="padding: 12px 20px">${extra}</div>` : ''}
+    <h2>${latest ? 'Earlier lessons' : 'Other lessons'}</h2>
+    <ul class="past panel">${rest.map(x => `<li><a href="#${x.id}"><span>${x.title}<small>Lección ${x.n} · ${fmtDate(x.date)}</small></span>${ICON.next}</a></li>`).join('')}</ul>`;
+  document.querySelectorAll('#view-today details').forEach(d => { if (unfolded.has(d.dataset.more)) d.open = true; });
+}
+function renderCorrections() {
+  $('#c-list').innerHTML = [...LESSONS].reverse().filter(l => (l.corrections || []).length).map((l, i) => `<h2${i ? '' : ' class="first"'}>Lección ${l.n}</h2>
+    <div class="panel" style="padding: 4px 18px">${sayList(l.corrections.map(([, fix, why, en]) => [fix, en, why]))}</div>`).join('');
+}
+// a topic item is a word, correction, class note or grammar example, looked up by its Spanish
+const LINES = new Map([
+  ...GRAMMAR.flatMap(g => g.examples.map(e => [e[0], e])),
+  ...LESSONS.flatMap(l => (l.notes || []).map(n => [n[0], n])),
+  ...LESSONS.flatMap(l => (l.corrections || []).map(c => [c[1], [c[1], c[3]]])),
+  ...ALL.map(w => [w.es, plain(w)]),
+]);
+function renderTopics() {
+  $('#t-list').innerHTML = TOPICS.map(t => `<details class="gitem panel"><summary><div class="gt"><b>${t.title}</b><span>${t.items.length} words &amp; sentences</span></div>${ICON.chev}</summary>
+    <div class="gbody"><div class="lesson-actions" style="margin: 0 0 10px"><button class="btn primary" data-drill="t-${t.id}">Drive</button><button class="btn" data-study="t-${t.id}">Flashcards</button><button class="btn" data-quiz="t-${t.id}">Quiz</button></div>
+      ${sayList(t.items.map(es => LINES.get(es)).filter(Boolean))}
+      <div class="lesson-block"><div class="label">Grammar</div><div class="link-list">${t.grammar.map(id => topicLink(GRAMMAR.find(g => g.id === id))).join('')}</div></div>
+    </div></details>`).join('');
 }
 
 /* ── Vocabulary ── */
@@ -2046,6 +2132,7 @@ function notesAction(d, btn) {
   navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy all', 1500); }).catch(() => {});
 }
 function renderHelp() {
+  $('#hw-back').innerHTML = ICON.prev + 'Today';
   $('#hw-title').textContent = HELP.title;
   $('#hw-list').innerHTML = HELP.sections.map((x, i) => `<h2${i ? '' : ' class="first"'}>${x.title}</h2>
     <div class="panel" style="padding: 8px 20px"><ul class="ex">${x.items.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul></div>`).join('')
@@ -2080,8 +2167,9 @@ function renderBook() {
 }
 
 /* ── Deck chips (flashcards + quiz) ── */
-let deck = 'all';
-const deckWords = d => d === 'all' ? ALL : d === 'book' ? ALL.filter(w => book.has(w.es)) : d === 'natural' ? ALL.filter(w => w.natural) : ALL.filter(w => w.lesson === d);
+let deck = LATEST.id;
+const deckWords = d => d === 'all' ? ALL : d === 'book' ? ALL.filter(w => book.has(w.es)) : d === 'natural' ? ALL.filter(w => w.natural) : d.startsWith('t-') ? topicWords(TOPICS.find(t => 't-' + t.id === d)) : ALL.filter(w => w.lesson === d);
+const topicWords = t => t.items.map(es => ALL.find(w => w.es === es)).filter(Boolean);
 function deckChips(attr) {
   if (DECKS.length < 2 && !book.size) return '';
   return [['all', 'All'], ...DECKS, ...(ALL.some(w => w.natural) ? [['natural', 'Natural']] : []), ...(book.size ? [['book', ICON.book + book.size]] : [])]
@@ -2273,17 +2361,17 @@ function verbMeaning(head) {
   if (!parts.every(Boolean)) return '';
   return `<small>${parts.map(primary).join(' / ')}</small>`;
 }
-function renderGrammar() {
-  const item = g => `
-    <details class="gitem panel" id="g-${g.id}">
-      <summary><div class="gt"><b>${g.en}</b><span>${g.es}</span></div>${ICON.chev}</summary>
-      <div class="gbody">
+const grammarBody = g => `
         <div class="rule">${g.rule}</div>
         ${(g.tables || (g.table ? [g.table] : [])).map(t => `<div class="table-scroll"><table class="gtable"><thead><tr>${t.head.map((h, i) => `<th>${h}${i ? verbMeaning(h) : ''}</th>`).join('')}</tr></thead>
           <tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}
         ${g.note ? `<div class="rule">${g.note}</div>` : ''}
-        <ul class="ex">${g.examples.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul>
-      </div>
+        <ul class="ex">${g.examples.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul>`;
+function renderGrammar() {
+  const item = g => `
+    <details class="gitem panel" id="g-${g.id}">
+      <summary><div class="gt"><b>${g.en}</b><span>${g.es}</span></div>${ICON.chev}</summary>
+      <div class="gbody">${grammarBody(g)}</div>
     </details>`;
   $('#g-list').innerHTML = GRAMMAR.filter(g => !g.verbs).map(item).join('');
   const order = ['presente', 'continuo', 'perfecto', 'preterito', 'imperfecto', 'perifrasis', 'futuro'];
@@ -2333,6 +2421,192 @@ function renderResources() {
   $('#p-extra').innerHTML = EXTRA.map(t => `<a class="link-row" href="${yt(t)}" target="_blank" rel="noopener">${ICON.out}<span>${t}</span></a>`).join('');
 }
 
+/* ── Drive drill ── hands-free: English prompt, you answer in Spanish, it checks the words and plays the right version */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const drive = { on: false, src: 'all', q: [], cur: null, run: 0, right: 0, tried: 0, missed: [], mic: !!SR, state: '', heard: '', shown: false, rec: null, lock: null };
+let driveMissed = store.get('es.drive', []); // Spanish lines missed in earlier drives
+const driveAudio = new Audio();
+const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+const UNITS = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'.split(' ');
+const TENS = { 3: 'treinta', 4: 'cuarenta', 5: 'cincuenta', 6: 'sesenta', 7: 'setenta', 8: 'ochenta', 9: 'noventa' };
+const numWords = n => n < 30 ? UNITS[n] : n > 99 ? String(n) : TENS[Math.floor(n / 10)] + (n % 10 ? ' y ' + UNITS[n % 10] : '');
+const tokens = s => fold(s).replace(/(\d+):00/g, '$1').replace(/\d+/g, n => numWords(+n)).replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+// words of the answer that weren't heard, in order
+function missedWords(target, heard) {
+  const a = tokens(target), b = tokens(heard), n = a.length, m = b.length;
+  const L = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const miss = [];
+  for (let i = 0, j = 0; i < n; i++) {
+    while (j < m && a[i] !== b[j] && L[i][j + 1] === L[i][j]) j++;
+    if (j < m && a[i] === b[j]) j++; else miss.push(i);
+  }
+  return miss;
+}
+const said = (target, heard) => missedWords(target, heard).length <= Math.floor(tokens(target).length / 6);
+
+function driveItems(src) {
+  const all = [...LESSONS].reverse().flatMap(driveLines).concat(REPEAT);
+  const uniq = list => [...new Map(list.map(x => [x[0], x])).values()];
+  if (src === 'missed') return uniq(all).filter(x => driveMissed.includes(x[0]));
+  if (src === 'natural') return uniq(all).filter(x => ALL.some(w => w.natural && w.es === x[0]));
+  if (src.startsWith('t-')) { const t = TOPICS.find(t => 't-' + t.id === src); return uniq(all).filter(x => t.items.includes(x[0])); }
+  if (src !== 'all') return driveLines(LESSONS.find(l => l.id === src));
+  return uniq(LESSONS.slice().reverse().flatMap(l => shuffle(driveLines(l))).concat(REPEAT));
+}
+function driveSay(text, en) {
+  return new Promise(res => {
+    let over = false;
+    const end = () => { if (!over) { over = true; res(); } };
+    const file = AUDIO[(en ? 'en:' : '') + text];
+    setTimeout(end, 15000);
+    if (file) {
+      driveAudio.onended = driveAudio.onerror = end;
+      driveAudio.src = 'audio/' + file;
+      driveAudio.play().catch(end);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return end();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = en ? 'en-US' : 'es-ES';
+    if (!en && esVoice) u.voice = esVoice;
+    u.onend = u.onerror = end;
+    speechSynthesis.speak(u);
+  });
+}
+// listen until the answer is right, a pause after speaking, or secs with nothing said
+function driveListen(ok, secs) {
+  return new Promise(res => {
+    const rec = new SR();
+    let heard = '', over = false, timer = setTimeout(() => stop(), secs * 1000);
+    const done = () => { if (over) return; over = true; clearTimeout(timer); if (drive.rec === rec) drive.rec = null; res(heard); };
+    const stop = () => { try { rec.abort(); } catch {} setTimeout(done, 600); };
+    rec.lang = 'es-ES'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 5;
+    rec.onresult = e => {
+      if (over) return;
+      const rs = [...e.results];
+      heard = rs.map(x => x[0].transcript).join(' ').trim();
+      // the last phrase's other readings count too
+      const last = rs[rs.length - 1], head = rs.slice(0, -1).map(x => x[0].transcript).join(' ');
+      const hit = [...last].map(a => (head + ' ' + a.transcript).trim()).find(ok);
+      drive.heard = hit || heard; driveRender();
+      clearTimeout(timer);
+      if (hit) { heard = hit; return stop(); }
+      timer = setTimeout(stop, 2000);
+    };
+    rec.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error)) drive.mic = false; };
+    rec.onend = done;
+    drive.rec = rec;
+    try { rec.start(); } catch { drive.mic = false; done(); }
+  });
+}
+const COMMANDS = { siguiente: 'skip', repite: 'again', 'otra vez': 'again', para: 'stop', pausa: 'stop', stop: 'stop' };
+const driveSave = () => store.set('es.drive', driveMissed);
+async function driveRun() {
+  const run = ++drive.run, live = () => drive.on && drive.run === run;
+  while (live() && drive.q.length) {
+    const it = drive.cur = drive.q.shift(), [es, en] = it.line;
+    const accepts = [es, ...driveItems('all').filter(x => x[1] === en && x[0] !== es).map(x => x[0])];
+    const ok = h => accepts.some(a => said(a, h)), command = h => COMMANDS[tokens(h).join(' ')];
+    const gap = Math.max(3000, es.length * 110 + 1500);
+    const attempt = async secs => {
+      drive.heard = ''; drive.state = drive.mic ? 'Listening' : 'Your turn'; driveRender();
+      const t0 = Date.now();
+      let h = drive.mic ? await driveListen(ok, secs) : '';
+      if (!drive.mic && live()) await sleep(Math.max(0, gap - (Date.now() - t0)));
+      return h;
+    };
+    drive.shown = false; drive.heard = ''; drive.state = ''; driveRender();
+    await driveSay(en, true); if (!live()) return;
+    let heard = await attempt(gap / 1000 + 4); if (!live()) return;
+    const cmd = command(heard);
+    if (cmd && !ok(heard)) return driveControl(cmd);
+    if (drive.mic) drive.tried++;
+    drive.shown = true; drive.heard = heard;
+    if (heard && ok(heard)) {
+      drive.right++; drive.state = '¡Muy bien!'; driveRender();
+      if (!it.again) { driveMissed = driveMissed.filter(x => x !== es); driveSave(); }
+      await driveSay(DRIVE_SAYS.good); if (!live()) return;
+      await driveSay(es); if (!live()) return;
+    } else {
+      if (drive.mic) {
+        if (!drive.missed.includes(es)) drive.missed.push(es);
+        if (!driveMissed.includes(es)) { driveMissed.push(es); driveSave(); }
+        if ((it.again || 0) < 2) drive.q.splice(Math.min(3, drive.q.length), 0, { line: it.line, again: (it.again || 0) + 1 });
+      }
+      drive.state = drive.mic && heard ? 'Casi' : 'Escucha'; driveRender();
+      if (drive.mic) { await driveSay(heard ? DRIVE_SAYS.almost : DRIVE_SAYS.listen); if (!live()) return; }
+      await driveSay(es); if (!live()) return;
+      const second = await attempt(gap / 1000); if (!live()) return;
+      const c2 = command(second);
+      if (c2 && !ok(second)) return driveControl(c2);
+      if (second && ok(second)) { drive.heard = second; drive.state = '¡Muy bien!'; driveRender(); await driveSay(DRIVE_SAYS.good); }
+      else { drive.state = 'Escucha'; driveRender(); await driveSay(es); }
+      if (!live()) return;
+    }
+    await sleep(700);
+  }
+  if (live()) { drive.cur = null; driveStop(); }
+}
+function driveQuiet() {
+  drive.run++;
+  driveAudio.onended = driveAudio.onerror = null; driveAudio.pause();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (drive.rec) { try { drive.rec.abort(); } catch {} drive.rec = null; }
+}
+async function driveWake() { try { drive.lock = await navigator.wakeLock.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (drive.on && document.visibilityState === 'visible') driveWake(); });
+function driveStart() {
+  speak(null);
+  Object.assign(drive, { on: true, q: driveItems(drive.src).map(line => ({ line })), right: 0, tried: 0, missed: [], mic: !!SR, cur: null });
+  if (!drive.q.length) { drive.on = false; return; }
+  driveWake();
+  if ('mediaSession' in navigator) for (const [k, c] of [['nexttrack', 'skip'], ['previoustrack', 'again'], ['pause', 'stop']]) try { navigator.mediaSession.setActionHandler(k, () => drive.on && driveControl(c)); } catch {}
+  driveRun();
+}
+function driveStop() {
+  if (!drive.on) return;
+  drive.on = false; driveQuiet();
+  if (drive.lock) { drive.lock.release().catch(() => {}); drive.lock = null; }
+  driveRender();
+}
+function driveControl(c) {
+  if (c === 'stop') return driveStop();
+  driveQuiet();
+  if (c === 'again' && drive.cur) drive.q.unshift(drive.cur);
+  setTimeout(() => { if (drive.on) driveRun(); }, 400);
+}
+function driveRender() {
+  const srcs = [['all', 'All'], [LATEST.id, 'Lección ' + LATEST.n], ['natural', 'Natural']];
+  if (driveMissed.length) srcs.push(['missed', 'Missed ' + driveItems('missed').length]);
+  if (!srcs.some(([v]) => v === drive.src)) {
+    const t = TOPICS.find(t => 't-' + t.id === drive.src), l = LESSONS.find(l => l.id === drive.src);
+    if (t) srcs.push([drive.src, t.title]); else if (l) srcs.push([l.id, 'Lección ' + l.n]); else drive.src = 'all';
+  }
+  $('#dr-src').innerHTML = drive.on ? '' : srcs.map(([v, t]) => `<button class="chip" data-drsrc="${v}" aria-pressed="${drive.src === v}">${t}</button>`).join('');
+  if (!drive.on) {
+    const miss = drive.missed.map(es => driveItems('all').find(x => x[0] === es)).filter(Boolean);
+    $('#dr-area').innerHTML = `<div class="drive panel">
+      ${drive.tried ? `<div class="drive-en">${drive.right} / ${drive.tried}</div>` : `<div class="drive-state">${driveItems(drive.src).length} sentences</div>`}
+      <button class="btn primary drive-go" data-drive="start">Start</button></div>
+      ${miss.length ? `<h2>Missed</h2><div class="panel" style="padding: 4px 18px">${sayList(miss)}</div>` : ''}`;
+    return;
+  }
+  const [es, en] = drive.cur ? drive.cur.line : ['', ''];
+  const miss = drive.shown && drive.heard ? missedWords(es, drive.heard) : [];
+  let k = 0;
+  const shown = es.split(' ').map(w => { const n = tokens(w).length, hit = miss.some(i => i >= k && i < k + n); k += n; return hit ? `<span class="miss">${w}</span>` : w; }).join(' ');
+  $('#dr-area').innerHTML = `<div class="drive panel">
+    <div class="drive-state${drive.state === 'Listening' || drive.state === 'Your turn' ? ' on' : ''}">${drive.state}</div>
+    <div class="drive-en">${en}</div>
+    <div class="drive-es">${drive.shown ? shown : ''}</div>
+    <div class="drive-heard">${drive.heard.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>
+    <button class="btn drive-go" data-drive="stop">Stop</button>
+    <div class="drive-tools"><button class="btn" data-drive="again">Repeat</button><button class="btn" data-drive="skip">Skip</button></div>
+  </div>`;
+}
+
 /* ── Events ── */
 document.addEventListener('click', e => {
   const t = e.target.closest('button, a, [data-say]');
@@ -2372,9 +2646,16 @@ document.addEventListener('click', e => {
   }
   if (d.habit !== undefined) return toggleHabit(+d.habit);
   if (d.challenge !== undefined) return toggleChallenge(+d.challenge);
-  if (d.hw) { homework.has(d.hw) ? homework.delete(d.hw) : homework.add(d.hw); store.set('es.homework', [...homework]); renderReminder(); return renderLessons(); }
-  if (d.stage !== undefined) { planStage = +d.stage; return renderPlan(); }
-  if (d.lesson) { e.preventDefault(); $('#lesson-' + d.lesson).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (d.hw) { homework.has(d.hw) ? homework.delete(d.hw) : homework.add(d.hw); store.set('es.homework', [...homework]); openStep[lessonId] = 'hw'; renderHomework(); return renderToday(); }
+  if (d.step) { openStep[lessonId] = t.getAttribute('aria-expanded') === 'true' ? '' : d.step; return renderToday(); }
+  if (d.stepdone) {
+    const k = lessonId + ':' + d.stepdone;
+    if (steps.has(k)) steps.delete(k); else { steps.add(k); delete openStep[lessonId]; }
+    store.set('es.steps', [...steps]); return renderToday();
+  }
+  if (d.drsrc) { drive.src = d.drsrc; drive.tried = 0; drive.missed = []; return driveRender(); }
+  if (d.drill) { drive.src = d.drill; drive.tried = 0; drive.missed = []; driveRender(); location.hash = 'drive'; return; }
+  if (d.drive) return d.drive === 'start' ? driveStart() : driveControl(d.drive);
 });
 document.addEventListener('submit', e => { if (e.target.dataset.q === 'spell') { e.preventDefault(); quizSpell(); } });
 $('#v-search').addEventListener('input', renderVocab);
@@ -2398,9 +2679,11 @@ document.addEventListener('keydown', e => {
 
 /* ── Init ── */
 renderStats();
-renderPlan();
-renderReminder();
-renderLessons();
+renderChallenges();
+renderHomework();
+renderCorrections();
+renderTopics();
+driveRender();
 renderVocabFilters();
 renderVocab();
 renderBook();
