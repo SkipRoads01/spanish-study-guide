@@ -30,8 +30,6 @@ OUT_DIR = os.path.join(HERE, "audio")
 # v3 told the text is Spanish: the multilingual v2 model read Spanish with an English accent.
 MODEL = "eleven_v3"
 LANGUAGE = "es"
-# English prompts use the cheaper model (half the characters).
-EN_MODEL = "eleven_flash_v2_5"
 
 
 def spanish_strings():
@@ -53,9 +51,7 @@ def spanish_strings():
         ...HELP.sections.flatMap(x => x.items.map(i => [i[0], i[0]])),
         ...Object.values(DRIVE_SAYS).map(x => [x, x]),
       ];
-      // English prompts for the Drive drill, last so Spanish comes first if credits run out
-      const en = [...LESSONS.flatMap(driveLines), ...REPEAT].map(x => ['en:' + x[1], x[1]]);
-      console.log(JSON.stringify([...new Map([...out, ...en]).entries()]));
+      console.log(JSON.stringify([...new Map(out).entries()]));
     """
     res = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True)
     return json.loads(res.stdout)
@@ -83,8 +79,8 @@ os.makedirs(OUT_DIR, exist_ok=True)
 print(f"Voice {vid}  model={MODEL}\nGenerating {len(words)} clips into audio/ ...")
 
 
-def tts(text, path, en=False):
-    body = json.dumps({"text": text, "model_id": EN_MODEL if en else MODEL, "language_code": "en" if en else LANGUAGE}).encode("utf-8")
+def tts(text, path):
+    body = json.dumps({"text": text, "model_id": MODEL, "language_code": LANGUAGE}).encode("utf-8")
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128"
     req = urllib.request.Request(url, data=body, method="POST",
         headers={"xi-api-key": API, "Content-Type": "application/json", "Accept": "audio/mpeg"})
@@ -112,8 +108,7 @@ for i, (text, spoken) in enumerate(words, 1):
     if stopped:
         keep_old(text); continue
     # Voice and model are part of the hash so switching either regenerates everything.
-    en = text.startswith("en:")
-    fname = hashlib.md5(f"{vid}|{EN_MODEL if en else MODEL}|{spoken}".encode("utf-8")).hexdigest()[:16] + ".mp3"
+    fname = hashlib.md5(f"{vid}|{MODEL}|{spoken}".encode("utf-8")).hexdigest()[:16] + ".mp3"
     path = os.path.join(OUT_DIR, fname)
     manifest[text] = fname
     if os.path.exists(path) and os.path.getsize(path) > 0:
@@ -121,7 +116,7 @@ for i, (text, spoken) in enumerate(words, 1):
         continue
     for attempt in range(4):
         try:
-            n = tts(spoken, path, en)
+            n = tts(spoken, path)
             print(f"  [{i:2}/{len(words)}] ok    {spoken} ({n}B)")
             break
         except urllib.error.HTTPError as e:

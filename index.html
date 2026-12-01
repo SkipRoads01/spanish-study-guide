@@ -219,6 +219,11 @@
   .drive-es .miss { color: var(--accent); }
   .drive-heard { color: var(--muted); min-height: 24px; margin-top: 4px; }
   .drive-go { width: 100%; max-width: 360px; height: 88px; border-radius: 24px; font-size: 24px; margin: 22px auto 0; display: flex; }
+  .drive-mic { color: var(--muted); font-size: 14px; min-height: 20px; margin-top: 16px; }
+  .drive-mic.bad { color: var(--accent); font-weight: 600; }
+  .drive-mic select { font: inherit; color: inherit; max-width: 100%; background: none; border: 0; text-align: center; }
+  .drive-level { height: 6px; border-radius: 3px; max-width: 200px; margin: 8px auto 0; background: var(--border); overflow: hidden; }
+  .drive-level i { display: block; height: 100%; width: 0; background: var(--accent); }
   .drive-tools { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
   .drive-tools .btn { height: 60px; flex: 1; max-width: 175px; font-size: 17px; }
 
@@ -1749,7 +1754,7 @@ const GRAMMAR = [
   },
 ];
 
-// Drive drill: [spanish, english] lines for a lesson, spoken in English and answered in Spanish. English is recorded too (generate_audio.py).
+// Drive drill: [spanish, english] lines for a lesson, spoken in Spanish and said back; the English is text only
 const DRIVE_SAYS = { good: '¡Muy bien!', almost: 'Casi. Repite:', listen: 'Escucha y repite:' };
 function driveLines(l) {
   const out = [], seen = new Set();
@@ -2421,11 +2426,65 @@ function renderResources() {
   $('#p-extra').innerHTML = EXTRA.map(t => `<a class="link-row" href="${yt(t)}" target="_blank" rel="noopener">${ICON.out}<span>${t}</span></a>`).join('');
 }
 
-/* ── Drive drill ── hands-free: English prompt, you answer in Spanish, it checks the words and plays the right version */
+/* ── Drive drill ── hands-free: it says the Spanish, you say it back, it checks the words */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const drive = { on: false, src: 'all', q: [], cur: null, run: 0, right: 0, tried: 0, missed: [], mic: !!SR, state: '', heard: '', shown: false, rec: null, lock: null };
 let driveMissed = store.get('es.drive', []); // Spanish lines missed in earlier drives
 const driveAudio = new Audio();
+// Computers: keep the microphone open for the whole drill, so Bluetooth earbuds don't cut off the start of each answer while they
+// switch modes. Phones allow only one use of the microphone at a time, so there only the recognizer opens it.
+const HOLD_MIC = !!(navigator.userAgentData && !navigator.userAgentData.mobile && navigator.mediaDevices);
+const mic = { stream: null, ctx: null, label: '', err: '', peak: 0, silent: 0, list: [], id: store.get('es.mic', ''), worked: false };
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+async function micOpen() {
+  if (!HOLD_MIC) return;
+  const get = id => navigator.mediaDevices.getUserMedia({ audio: id ? { deviceId: { exact: id } } : true });
+  try {
+    try { mic.stream = await get(mic.id); }
+    catch (e) { if (!mic.id || e.name === 'NotAllowedError') throw e; mic.id = ''; mic.stream = await get(''); }
+    mic.label = mic.stream.getAudioTracks()[0].label;
+    mic.list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId && d.deviceId !== 'default');
+    mic.ctx = new AudioContext();
+    const an = mic.ctx.createAnalyser(), buf = new Float32Array(an.fftSize);
+    mic.ctx.createMediaStreamSource(mic.stream).connect(an);
+    const ctx = mic.ctx;
+    ctx.resume().catch(() => {});
+    (function tick() {
+      if (mic.ctx !== ctx) return;
+      an.getFloatTimeDomainData(buf);
+      const v = Math.max(...buf.map(Math.abs)); mic.peak = Math.max(mic.peak, v);
+      const bar = $('#dr-level'); if (bar) bar.style.width = (drive.state === 'Listening' ? Math.min(100, v * 250) : 0) + '%';
+      setTimeout(tick, 60);
+    })();
+  } catch (e) {
+    mic.err = e.name === 'NotFoundError' ? 'No microphone found' : /system/i.test(e.message) ? 'Microphone is off for this browser in System Settings → Privacy & Security → Microphone' : 'Microphone blocked: allow it for this site';
+    drive.mic = false;
+  }
+}
+function micClose() {
+  if (mic.stream) mic.stream.getTracks().forEach(t => t.stop());
+  if (mic.ctx) mic.ctx.close().catch(() => {});
+  mic.stream = mic.ctx = null;
+}
+// ask for the recognizer's permission during the tap on Start
+const micWarm = () => new Promise(res => {
+  const rec = new SR(); rec.lang = 'es-ES';
+  let t = setTimeout(res, 20000);
+  const end = () => { clearTimeout(t); res(); };
+  rec.onstart = () => setTimeout(() => { try { rec.abort(); } catch {} }, 300);
+  rec.onerror = e => recError(e.error); rec.onend = end;
+  try { rec.start(); } catch { end(); }
+});
+function recError(code) {
+  const msg = {
+    'not-allowed': 'Microphone or speech recognition blocked: allow it for this site', 'service-not-allowed': 'Speech recognition is off: turn on Dictation (and Siri) in Settings',
+    'audio-capture': 'No microphone found', 'language-not-supported': 'This browser can’t recognize Spanish', network: 'This browser couldn’t reach its speech recognition',
+  }[code];
+  if (!msg) return;
+  mic.err = msg; drive.mic = false;
+  if (drive.state === 'Listening') drive.state = 'Your turn';
+  if (drive.on) driveRender();
+}
 const sleep = ms => new Promise(res => setTimeout(res, ms));
 
 const UNITS = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'.split(' ');
@@ -2455,11 +2514,11 @@ function driveItems(src) {
   if (src !== 'all') return driveLines(LESSONS.find(l => l.id === src));
   return uniq(LESSONS.slice().reverse().flatMap(l => shuffle(driveLines(l))).concat(REPEAT));
 }
-function driveSay(text, en) {
+function driveSay(text) {
   return new Promise(res => {
     let over = false;
     const end = () => { if (!over) { over = true; res(); } };
-    const file = AUDIO[(en ? 'en:' : '') + text];
+    const file = AUDIO[text];
     setTimeout(end, 15000);
     if (file) {
       driveAudio.onended = driveAudio.onerror = end;
@@ -2469,8 +2528,8 @@ function driveSay(text, en) {
     }
     if (!('speechSynthesis' in window)) return end();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = en ? 'en-US' : 'es-ES';
-    if (!en && esVoice) u.voice = esVoice;
+    u.lang = 'es-ES';
+    if (esVoice) u.voice = esVoice;
     u.onend = u.onerror = end;
     speechSynthesis.speak(u);
   });
@@ -2479,12 +2538,17 @@ function driveSay(text, en) {
 function driveListen(ok, secs) {
   return new Promise(res => {
     const rec = new SR();
-    let heard = '', over = false, timer = setTimeout(() => stop(), secs * 1000);
-    const done = () => { if (over) return; over = true; clearTimeout(timer); if (drive.rec === rec) drive.rec = null; res(heard); };
-    const stop = () => { try { rec.abort(); } catch {} setTimeout(done, 600); };
+    mic.peak = 0;
+    let heard = '', over = false, ends = Infinity, timer = setTimeout(() => stop(), secs * 1000);
+    const done = () => { if (over) return; over = true; clearTimeout(timer); if (drive.rec === rec) drive.rec = null;
+      if (!heard && drive.mic && drive.on && ++mic.silent >= 2)
+        mic.err = !mic.stream ? 'Can’t hear you' : mic.peak < 0.01 ? 'No sound from ' + (mic.label || 'the microphone') : 'Sound is coming in, but no words were recognized';
+      res(heard); };
+    const stop = () => { ends = 0; try { rec.abort(); } catch {} setTimeout(done, 600); };
     rec.lang = 'es-ES'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 5;
     rec.onresult = e => {
       if (over) return;
+      mic.worked = true; mic.err = ''; mic.silent = 0;
       const rs = [...e.results];
       heard = rs.map(x => x[0].transcript).join(' ').trim();
       // the last phrase's other readings count too
@@ -2495,10 +2559,17 @@ function driveListen(ok, secs) {
       if (hit) { heard = hit; return stop(); }
       timer = setTimeout(stop, 2000);
     };
-    rec.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error)) drive.mic = false; };
-    rec.onend = done;
+    rec.onerror = e => recError(e.error);
+    // recognizers stop on their own after a few quiet seconds: start again until the time is up
+    ends = Date.now() + secs * 1000;
+    rec.onend = () => {
+      if (over || heard || !drive.mic || drive.rec !== rec || Date.now() > ends - 1500) return done();
+      setTimeout(() => { if (over || drive.rec !== rec) return done(); try { begin(); } catch { done(); } }, 250);
+    };
+    const track = mic.id && mic.stream && mic.stream.getAudioTracks()[0];
+    const begin = () => { if (track) try { return rec.start(track); } catch {} rec.start(); };
     drive.rec = rec;
-    try { rec.start(); } catch { drive.mic = false; done(); }
+    try { begin(); } catch { drive.mic = false; done(); }
   });
 }
 const COMMANDS = { siguiente: 'skip', repite: 'again', 'otra vez': 'again', para: 'stop', pausa: 'stop', stop: 'stop' };
@@ -2506,9 +2577,8 @@ const driveSave = () => store.set('es.drive', driveMissed);
 async function driveRun() {
   const run = ++drive.run, live = () => drive.on && drive.run === run;
   while (live() && drive.q.length) {
-    const it = drive.cur = drive.q.shift(), [es, en] = it.line;
-    const accepts = [es, ...driveItems('all').filter(x => x[1] === en && x[0] !== es).map(x => x[0])];
-    const ok = h => accepts.some(a => said(a, h)), command = h => COMMANDS[tokens(h).join(' ')];
+    const it = drive.cur = drive.q.shift(), [es] = it.line;
+    const ok = h => said(es, h), command = h => COMMANDS[tokens(h).join(' ')];
     const gap = Math.max(3000, es.length * 110 + 1500);
     const attempt = async secs => {
       drive.heard = ''; drive.state = drive.mic ? 'Listening' : 'Your turn'; driveRender();
@@ -2518,19 +2588,19 @@ async function driveRun() {
       return h;
     };
     drive.shown = false; drive.heard = ''; drive.state = ''; driveRender();
-    await driveSay(en, true); if (!live()) return;
+    await driveSay(es); if (!live()) return;
     let heard = await attempt(gap / 1000 + 4); if (!live()) return;
     const cmd = command(heard);
     if (cmd && !ok(heard)) return driveControl(cmd);
-    if (drive.mic) drive.tried++;
+    const counts = drive.mic && mic.worked;
+    if (counts) drive.tried++;
     drive.shown = true; drive.heard = heard;
     if (heard && ok(heard)) {
       drive.right++; drive.state = '¡Muy bien!'; driveRender();
       if (!it.again) { driveMissed = driveMissed.filter(x => x !== es); driveSave(); }
       await driveSay(DRIVE_SAYS.good); if (!live()) return;
-      await driveSay(es); if (!live()) return;
     } else {
-      if (drive.mic) {
+      if (counts) {
         if (!drive.missed.includes(es)) drive.missed.push(es);
         if (!driveMissed.includes(es)) { driveMissed.push(es); driveSave(); }
         if ((it.again || 0) < 2) drive.q.splice(Math.min(3, drive.q.length), 0, { line: it.line, again: (it.again || 0) + 1 });
@@ -2557,17 +2627,25 @@ function driveQuiet() {
 }
 async function driveWake() { try { drive.lock = await navigator.wakeLock.request('screen'); } catch {} }
 document.addEventListener('visibilitychange', () => { if (drive.on && document.visibilityState === 'visible') driveWake(); });
-function driveStart() {
+async function driveStart() {
   speak(null);
-  Object.assign(drive, { on: true, q: driveItems(drive.src).map(line => ({ line })), right: 0, tried: 0, missed: [], mic: !!SR, cur: null });
+  Object.assign(drive, { on: true, q: driveItems(drive.src).map(line => ({ line })), right: 0, tried: 0, missed: [], mic: !!SR, cur: null, state: '', heard: '', shown: false });
   if (!drive.q.length) { drive.on = false; return; }
   driveWake();
   if ('mediaSession' in navigator) for (const [k, c] of [['nexttrack', 'skip'], ['previoustrack', 'again'], ['pause', 'stop']]) try { navigator.mediaSession.setActionHandler(k, () => drive.on && driveControl(c)); } catch {}
+  const run = ++drive.run;
+  driveAudio.src = SILENCE; driveAudio.play().catch(() => {}); // sound stays allowed after the permission question
+  Object.assign(mic, { err: SR ? '' : 'This browser can’t recognize speech', silent: 0, worked: false, label: '' });
+  driveRender();
+  if (SR) {
+    if (HOLD_MIC) await micOpen(); else await micWarm();
+    if (!drive.on || drive.run !== run) { if (!drive.on) micClose(); return; }
+  }
   driveRun();
 }
 function driveStop() {
   if (!drive.on) return;
-  drive.on = false; driveQuiet();
+  drive.on = false; driveQuiet(); micClose();
   if (drive.lock) { drive.lock.release().catch(() => {}); drive.lock = null; }
   driveRender();
 }
@@ -2577,6 +2655,7 @@ function driveControl(c) {
   if (c === 'again' && drive.cur) drive.q.unshift(drive.cur);
   setTimeout(() => { if (drive.on) driveRun(); }, 400);
 }
+const escMic = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 function driveRender() {
   const srcs = [['all', 'All'], [LATEST.id, 'Lección ' + LATEST.n], ['natural', 'Natural']];
   if (driveMissed.length) srcs.push(['missed', 'Missed ' + driveItems('missed').length]);
@@ -2589,7 +2668,8 @@ function driveRender() {
     const miss = drive.missed.map(es => driveItems('all').find(x => x[0] === es)).filter(Boolean);
     $('#dr-area').innerHTML = `<div class="drive panel">
       ${drive.tried ? `<div class="drive-en">${drive.right} / ${drive.tried}</div>` : `<div class="drive-state">${driveItems(drive.src).length} sentences</div>`}
-      <button class="btn primary drive-go" data-drive="start">Start</button></div>
+      <button class="btn primary drive-go" data-drive="start">Start</button>
+      ${mic.list.length > 1 ? `<div class="drive-mic"><select id="dr-mic" aria-label="Microphone"><option value="">Default microphone</option>${mic.list.map(d => `<option value="${d.deviceId}"${d.deviceId === mic.id ? ' selected' : ''}>${escMic(d.label)}</option>`).join('')}</select></div>` : ''}</div>
       ${miss.length ? `<h2>Missed</h2><div class="panel" style="padding: 4px 18px">${sayList(miss)}</div>` : ''}`;
     return;
   }
@@ -2602,6 +2682,8 @@ function driveRender() {
     <div class="drive-en">${en}</div>
     <div class="drive-es">${drive.shown ? shown : ''}</div>
     <div class="drive-heard">${drive.heard.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>
+    ${mic.stream ? '<div class="drive-level"><i id="dr-level"></i></div>' : ''}
+    <div class="drive-mic${mic.err ? ' bad' : ''}">${escMic(mic.err || mic.label)}</div>
     <button class="btn drive-go" data-drive="stop">Stop</button>
     <div class="drive-tools"><button class="btn" data-drive="again">Repeat</button><button class="btn" data-drive="skip">Skip</button></div>
   </div>`;
@@ -2659,6 +2741,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => { if (e.target.dataset.q === 'spell') { e.preventDefault(); quizSpell(); } });
 $('#v-search').addEventListener('input', renderVocab);
+document.addEventListener('change', e => { if (e.target.id === 'dr-mic') { mic.id = e.target.value; store.set('es.mic', mic.id); } });
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
