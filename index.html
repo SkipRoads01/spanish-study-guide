@@ -515,7 +515,7 @@
 
   <!-- Drive drill -->
   <section class="view" id="view-drive" hidden>
-    <h1 class="sr">Drive</h1>
+    <h1 class="sr">Speaking</h1>
     <div class="controls"><div class="chips" id="dr-src"></div></div>
     <div id="dr-area"></div>
   </section>
@@ -1952,7 +1952,7 @@ const sayBtn = (text, label = 'Listen') => `<button class="icon-btn" data-say="$
 /* ── Routing ── */
 const GROUPS = {
   today: [['today', 'Today']],
-  speak: [['drive', 'Drive'], ['natural', 'Natural'], ['corrections', 'Corrections'], ['practice', 'Practice']],
+  speak: [['drive', 'Speaking'], ['natural', 'Natural'], ['corrections', 'Corrections'], ['practice', 'Practice']],
   study: [['cards', 'Flashcards'], ['vocab', 'Vocabulary'], ['book', 'Book'], ['quiz', 'Quiz']],
   reference: [['verbs', 'Verbs'], ['grammar', 'Grammar']],
   more: [['topics', 'Topics'], ['reading', 'Reading'], ['notes', 'Notes'], ['watch', 'Watch']],
@@ -2038,7 +2038,7 @@ function lessonSteps(l) {
     ${sayList(say)}
     ${phrases.length ? `<details class="more" data-more="${l.id}:phrases"><summary>Expressions · ${phrases.length}</summary>${sayList(phrases)}</details>` : ''}
     ${(l.notes || []).length ? `<details class="more" data-more="${l.id}:notes"><summary>Class notes · ${l.notes.length}</summary>${sayList(l.notes)}</details>` : ''}
-    <div class="lesson-actions"><button class="btn primary" data-drill="${l.id}">Drive</button></div>` },
+    <div class="lesson-actions"><button class="btn primary" data-drill="${l.id}">Speaking</button></div>` },
   { id: 'words', title: 'Words', sub: `${ws.filter(w => learned.has(w.es)).length} of ${ws.length} learned`, body: `
     <div class="chips">${words.map(w => `<button class="say-chip${learned.has(w.es) ? ' learned' : ''}" data-say="${esc(w.es)}">${w.es}</button>`).join('')}</div>
     <div class="lesson-actions"><button class="btn primary" data-study="${l.id}">Flashcards</button><button class="btn" data-quiz="${l.id}">Quiz</button></div>` }];
@@ -2082,7 +2082,7 @@ const LINES = new Map([
 ]);
 function renderTopics() {
   $('#t-list').innerHTML = TOPICS.map(t => `<details class="gitem panel"><summary><div class="gt"><b>${t.title}</b><span>${t.items.length} words &amp; sentences</span></div>${ICON.chev}</summary>
-    <div class="gbody"><div class="lesson-actions" style="margin: 0 0 10px"><button class="btn primary" data-drill="t-${t.id}">Drive</button><button class="btn" data-study="t-${t.id}">Flashcards</button><button class="btn" data-quiz="t-${t.id}">Quiz</button></div>
+    <div class="gbody"><div class="lesson-actions" style="margin: 0 0 10px"><button class="btn primary" data-drill="t-${t.id}">Speaking</button><button class="btn" data-study="t-${t.id}">Flashcards</button><button class="btn" data-quiz="t-${t.id}">Quiz</button></div>
       ${sayList(t.items.map(es => LINES.get(es)).filter(Boolean))}
       <div class="lesson-block"><div class="label">Grammar</div><div class="link-list">${t.grammar.map(id => topicLink(GRAMMAR.find(g => g.id === id))).join('')}</div></div>
     </div></details>`).join('');
