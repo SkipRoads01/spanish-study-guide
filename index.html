@@ -925,15 +925,33 @@ const LESSONS = [
       { es: 'organizado', en: 'organized' },
       { es: 'merendar', pos: 'verb', irr: true, en: 'to have an afternoon snack' },
       { es: 'cambiarse', pos: 'verb', en: 'to change clothes' },
+      { es: 'en la actualidad', kind: 'phrase', en: 'nowadays; at present' },
+      { es: 'derribar', pos: 'verb', en: 'to knock down; to demolish' },
+      { es: 'sustituir', pos: 'verb', irr: true, en: 'to replace' },
+      { es: 'entorno', art: 'el', en: 'surroundings' },
+      { es: 'túnel', art: 'el', en: 'tunnel' },
+      { es: 'humo', art: 'el', en: 'smoke' },
+      { es: 'vehículo', art: 'el', en: 'vehicle' },
+      { es: 'rebaño', art: 'el', en: 'flock; herd' },
+      { es: 'pescador', art: 'el', en: 'fisherman' },
+      { es: 'barca de pesca', art: 'la', en: 'fishing boat' },
+      { es: 'chimenea', art: 'la', en: 'chimney' },
     ],
-    grammar: ['imperfecto', 'antesahora', 'soler', 'poco', 'serestar', 'conectores', 'reflexivos', 'continuo', 'preterito'],
+    grammar: ['imperfecto', 'antesahora', 'seguirdejar', 'soler', 'poco', 'serestar', 'conectores', 'reflexivos', 'continuo', 'preterito'],
     corrections: [
       ['Sí, no sé un día, porque un día de vacaciones.', 'Sí, no sé qué día fue, porque fue un día de vacaciones.', 'no sé qué día fue = I don’t know which day it was.', 'Yes, I don’t know which day it was, because it was a vacation day.'],
       ['Jugué un poco de hielo, pero en un mini garaje.', 'Jugué un poco al hockey sobre hielo.', 'jugar a + el = al.', 'I played a little ice hockey.'],
       ['Todos los días se despiertato con mi esposa.', 'Todos los días se despierta con mi esposa.', 'despertarse: e → ie (se despierta).', 'Every day she wakes up with my wife.'],
       ['Antes tenía muchas reuniones, pero ahora tengo nada.', 'Antes tenía muchas reuniones, pero ahora no tengo nada.', 'no goes before the verb with nada.', 'I used to have lots of meetings, but now I have nothing.'],
     ],
-    materials: [],
+    homework: {
+      title: 'Antes y ahora — VideoEle (B1)', url: 'https://videoele.com/B1-Antes-ahora.html',
+      tasks: ['Watch the video', 'Do the activities'],
+    },
+    materials: [
+      { title: 'Antes y ahora: transcript (PDF) — VideoEle', file: 'https://videoele.com/Archivos/B1_Antes_y_ahora_Transc.pdf' },
+      { title: 'Antes y ahora: activities (PDF) — VideoEle', file: 'https://videoele.com/Archivos/B1_Antes-ahora-actividad.pdf' },
+    ],
   },
 ];
 
@@ -950,6 +968,8 @@ const REMINDER = {
     { t: 'ProfeDeELE exercise 6: compare Yahaira’s and Lucía’s routines and weekends', url: PROFE, same: 'l3:1' },
     { t: 'Watch and learn the terms: Una introducción a psicoterapia (Columbia Psychiatry)', url: 'https://www.youtube.com/watch?v=QAHYyQpByw4' },
     { t: 'Describe your daughters’ days in Spanish', url: '#homework', same: 'l5:0' },
+    { t: 'VideoEle: watch Antes y ahora', url: 'https://videoele.com/B1-Antes-ahora.html', same: 'l6:0' },
+    { t: 'VideoEle: do the Antes y ahora activities', url: 'https://videoele.com/B1-Antes-ahora.html', same: 'l6:1' },
   ],
 };
 
@@ -1597,6 +1617,16 @@ const GRAMMAR = [
     ],
   },
   {
+    id: 'seguirdejar', es: 'Seguir + -ando, dejar de + infinitivo', en: 'Still doing, stopped doing',
+    rule: '<strong>seguir</strong> + gerund: still doing (seguir: e → i). <strong>dejar de</strong> + infinitive: to stop doing.',
+    examples: [
+      ['La ciudad sigue creciendo.', 'The city is still growing.'],
+      ['Sigue lloviendo.', 'It’s still raining.'],
+      ['El tren dejó de pasar por la calle.', 'The train stopped running along the street.'],
+      ['Dejé de trabajar en una oficina.', 'I stopped working in an office.'],
+    ],
+  },
+  {
     id: 'poco', es: 'Poco, poca, pocos, pocas', en: 'Poco: little, few',
     rule: 'Agrees with the noun. <strong>Un poco de</strong> = a little; <strong>poco</strong> = not much.',
     examples: [
@@ -1618,11 +1648,13 @@ const GRAMMAR = [
   },
   {
     id: 'conectores', es: 'Conectores', en: 'Connectors: also, besides, however',
-    rule: '<strong>También</strong> also, <strong>además</strong> besides, <strong>sin embargo</strong> however, <strong>por otro lado</strong> on the other hand.',
+    rule: '<strong>También</strong> also, <strong>además</strong> besides, <strong>sin embargo</strong> however, <strong>por otro lado</strong> on the other hand, <strong>aunque</strong> although, <strong>no… sino</strong> not… but.',
     examples: [
       ['Me gusta el cine. Además, me gusta leer.', 'I like films. Besides that, I like to read.'],
       ['Hoy está nublado. Sin embargo, no hace frío.', 'It’s cloudy today. However, it isn’t cold.'],
       ['También me gusta cocinar.', 'I also like to cook.'],
+      ['Aunque hace frío, salgo a correr.', 'Although it’s cold, I go out for a run.'],
+      ['No es una fábrica, sino una biblioteca.', 'It isn’t a factory but a library.'],
     ],
   },
   {
@@ -1818,8 +1850,8 @@ const TOPICS = [
     'despertarse', 'levantarse', 'ducharse', 'vestirse', 'cambiarse', 'desayunar', 'almorzar', 'merendar', 'cenar', 'acostarse', 'relajarse', 'descansar', 'soler', 'siesta', 'tomar una siesta', 'bagel', 'queso crema', 'barrita',
     'por la mañana', 'por la tarde', 'por la noche', 'nada más levantarme', 'justo a tiempo', 'saco la basura', 'saco al perro a pasear', 'le doy la comida a mi perro', 'me pongo a leer un libro', 'me pongo a ver la tele', 'luego me relajo un poco', 'me voy a la cama',
     'Yo me despierto, yo me levanto.', 'Yo me visto.', 'Me acuesto a las diez, pero leo hasta las doce.', 'Suelo desayunar a las siete.', '¿A qué hora sueles cenar?'] },
-  { id: 'antes', title: 'Before and now', grammar: ['imperfecto', 'antesahora', 'preterito', 'hace'], items: [
-    'antes…, pero ahora…', 'solía', '¡qué cambio!', 'hace tres semanas',
+  { id: 'antes', title: 'Before and now', grammar: ['imperfecto', 'antesahora', 'seguirdejar', 'preterito', 'hace'], items: [
+    'antes…, pero ahora…', 'en la actualidad', 'La ciudad sigue creciendo.', 'El tren dejó de pasar por la calle.', 'Dejé de trabajar en una oficina.', 'No es una fábrica, sino una biblioteca.', 'solía', '¡qué cambio!', 'hace tres semanas',
     'Antes tenía muchas reuniones, pero ahora no tengo nada.', 'Antes trabajaba en una oficina, pero ahora trabajo desde casa.', 'Antes tenía poco tiempo, pero ahora estoy más tranquilo.', 'Antes me levantaba a las seis.', 'Después del trabajo, me cambiaba de ropa.', 'Pasaba por el parque cuando empezó a llover.', 'Sí, no sé qué día fue, porque fue un día de vacaciones.'] },
   { id: 'trabajo', title: 'Work and career', grammar: ['preterito', 'tenerque', 'poco', 'antesahora'], items: [
     '¿a qué te dedicas?', 'dedicarse', 'trabajo', 'cambio de profesión', 'retos', 'psicoterapeuta', 'psicoterapia', 'fisioterapia', 'máster', 'doctorado', 'beca', 'pasantía', 'reunión', 'tema', 'organizado', 'antes de ir a trabajar',
