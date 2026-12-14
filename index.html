@@ -973,6 +973,7 @@ const LESSONS = [
       { es: 'sobre hielo', kind: 'phrase', en: 'on ice' },
     ],
     grammar: ['pretimp', 'estadohaciendo', 'interesar', 'llevara', 'antesahora', 'preterito', 'imperfecto', 'continuo', 'perfecto'],
+    homework: { title: 'Words and phrases to use', url: '#homework-ciudad', tasks: ['Write about a US city: antes y ahora'] },
     materials: [],
   },
 ];
@@ -992,6 +993,7 @@ const REMINDER = {
     { t: 'Describe your daughters’ days in Spanish', url: '#homework', same: 'l5:0' },
     { t: 'VideoEle: watch Antes y ahora', url: 'https://videoele.com/B1-Antes-ahora.html', same: 'l6:0' },
     { t: 'VideoEle: do the Antes y ahora activities', url: 'https://videoele.com/B1-Antes-ahora.html', same: 'l6:1' },
+    { t: 'Write about a US city: antes y ahora', url: '#homework-ciudad', same: 'l7:0' },
   ],
 };
 
@@ -1070,62 +1072,127 @@ const SETS = [
   },
 ];
 
-// Help page for a homework task (#homework, linked from REMINDER and the lesson): items are [spanish, english].
-const HELP = {
-  title: 'Describe your daughters’ days',
-  topics: ['reflexivos', 'stem-ie', 'stem-ue', 'stem-i', 'horas', 'soler', 'ponersea'],
-  sections: [
-    { title: 'Verbs: she, they', items: [
-      ['se despierta, se despiertan', 'she wakes up, they wake up'],
-      ['se levanta, se levantan', 'she gets up, they get up'],
-      ['se ducha, se duchan', 'she showers, they shower'],
-      ['se viste, se visten', 'she gets dressed, they get dressed'],
-      ['desayuna, desayunan', 'she has breakfast, they have breakfast'],
-      ['va a la escuela, van a la escuela', 'she goes to school, they go to school'],
-      ['almuerza, almuerzan', 'she has lunch, they have lunch'],
-      ['vuelve a casa, vuelven a casa', 'she comes home, they come home'],
-      ['hace los deberes, hacen los deberes', 'she does her homework, they do their homework'],
-      ['juega, juegan', 'she plays, they play'],
-      ['lee, leen', 'she reads, they read'],
-      ['ve la tele, ven la tele', 'she watches TV, they watch TV'],
-      ['queda con amigas, quedan con amigas', 'she meets up with friends, they meet up with friends'],
-      ['cena, cenan', 'she has dinner, they have dinner'],
-      ['se lava los dientes, se lavan los dientes', 'she brushes her teeth, they brush their teeth'],
-      ['se acuesta, se acuestan', 'she goes to bed, they go to bed'],
-    ] },
-    { title: 'When', items: [
-      ['entre semana', 'on weekdays'],
-      ['los fines de semana', 'on weekends'],
-      ['todos los días', 'every day'],
-      ['a las siete y media', 'at seven thirty'],
-      ['sobre las ocho', 'around eight'],
-      ['después de la escuela', 'after school'],
-      ['antes de cenar', 'before dinner'],
-    ] },
-    { title: 'Linking', items: [
-      ['primero', 'first'],
-      ['luego', 'then'],
-      ['más tarde', 'later'],
-      ['por último', 'finally'],
-      ['mientras', 'while'],
-      ['en cambio', 'whereas; on the other hand'],
-    ] },
-    { title: 'Sentence starters', items: [
-      ['Entre semana, mis hijas se levantan a las…', 'On weekdays, my daughters get up at…'],
-      ['La mayor se despierta a las…, pero la menor…', 'The older one wakes up at…, but the younger one…'],
-      ['Después de la escuela, les gusta…', 'After school, they like to…'],
-      ['Las dos suelen…', 'They both usually…'],
-      ['Por la noche, se ponen a…', 'At night, they start…'],
-    ] },
-    { title: 'Example: Ana’s day', items: [
-      ['Ana se despierta a las siete y se viste.', 'Ana wakes up at seven and gets dressed.'],
-      ['Primero desayuna y luego va a la escuela.', 'First she has breakfast, and then she goes to school.'],
-      ['Vuelve a casa sobre las tres y hace los deberes.', 'She comes home around three and does her homework.'],
-      ['Antes de cenar, juega con su perro.', 'Before dinner, she plays with her dog.'],
-      ['Por último, lee un poco y se acuesta a las nueve.', 'Finally, she reads a little and goes to bed at nine.'],
-    ] },
-  ],
-};
+// Help pages for homework tasks (the id is the hash; linked from REMINDER and the lesson): items are [spanish, english, optional spelling for the voice].
+const HELP = [
+  {
+    id: 'homework-ciudad', title: 'A US city: before and now',
+    topics: ['pretimp', 'antesahora', 'seguirdejar', 'imperfecto', 'preterito', 'conectores', 'hace'],
+    sections: [
+      { title: 'Before', items: [
+        ['antes', 'before'],
+        ['hace cien años', 'a hundred years ago'],
+        ['en los años cincuenta', 'in the fifties'],
+        ['a principios del siglo XX', 'at the beginning of the 20th century', 'a principios del siglo veinte'],
+        ['en aquella época', 'at that time'],
+        ['había', 'there was, there were'],
+        ['era', 'it was (what it was like)'],
+        ['estaba', 'it was (where, what state)'],
+        ['la gente trabajaba en…', 'people worked in…'],
+        ['el tren pasaba por…', 'the train ran through…'],
+      ] },
+      { title: 'What happened', items: [
+        ['construyeron', 'they built'],
+        ['derribaron', 'they knocked down'],
+        ['abrieron', 'they opened'],
+        ['cerraron', 'they closed'],
+        ['lo sustituyeron por…', 'they replaced it with…'],
+        ['la ciudad creció', 'the city grew'],
+      ] },
+      { title: 'Now', items: [
+        ['ahora hay…', 'now there is…, now there are…'],
+        ['en la actualidad', 'nowadays'],
+        ['ya no hay…', 'there isn’t… anymore'],
+        ['sigue siendo…', 'it’s still…'],
+        ['sigue habiendo…', 'there is still…'],
+        ['ha cambiado mucho', 'it has changed a lot'],
+        ['no ha cambiado nada', 'it hasn’t changed at all'],
+      ] },
+      { title: 'In the city', items: [
+        ['el barrio', 'the neighborhood'],
+        ['el edificio', 'the building'],
+        ['el rascacielos', 'the skyscraper'],
+        ['la fábrica', 'the factory'],
+        ['el puerto', 'the port'],
+        ['el puente', 'the bridge'],
+        ['la autopista', 'the highway'],
+        ['el tranvía', 'the streetcar'],
+        ['el centro', 'downtown'],
+      ] },
+      { title: 'Sentence starters', items: [
+        ['Voy a hablar de la ciudad de…', 'I’m going to talk about the city of…'],
+        ['Antes había…, pero ahora hay…', 'There used to be…, but now there is…'],
+        ['Este lugar antes era… y ahora es…', 'This place used to be… and now it’s…'],
+        ['Antes había muy poco…; sin embargo, ahora hay mucho…', 'There used to be very little…; however, now there’s a lot of…'],
+        ['Desde entonces, la ciudad ha…', 'Since then, the city has…'],
+        ['Me gusta más ahora porque…', 'I like it better now because…'],
+        ['Me gustaba más antes porque…', 'I liked it better before because…'],
+      ] },
+      { title: 'Example: Bilbao, Spain', items: [
+        ['Hace cincuenta años, Bilbao era una ciudad industrial.', 'Fifty years ago, Bilbao was an industrial city.'],
+        ['Había muchas fábricas cerca del río y el agua estaba muy sucia.', 'There were many factories near the river, and the water was very dirty.'],
+        ['En 1997 abrieron el Museo Guggenheim.', 'In 1997 they opened the Guggenheim Museum.'],
+        ['Desde entonces, la ciudad ha cambiado mucho.', 'Since then, the city has changed a lot.'],
+        ['Antes la gente trabajaba junto al río, pero ahora pasea por allí.', 'People used to work by the river, but now they go for walks there.'],
+        ['Sin embargo, Bilbao sigue teniendo un puerto importante.', 'However, Bilbao still has an important port.'],
+      ] },
+    ],
+  },
+  {
+    id: 'homework', title: 'Describe your daughters’ days',
+    topics: ['reflexivos', 'stem-ie', 'stem-ue', 'stem-i', 'horas', 'soler', 'ponersea'],
+    sections: [
+      { title: 'Verbs: she, they', items: [
+        ['se despierta, se despiertan', 'she wakes up, they wake up'],
+        ['se levanta, se levantan', 'she gets up, they get up'],
+        ['se ducha, se duchan', 'she showers, they shower'],
+        ['se viste, se visten', 'she gets dressed, they get dressed'],
+        ['desayuna, desayunan', 'she has breakfast, they have breakfast'],
+        ['va a la escuela, van a la escuela', 'she goes to school, they go to school'],
+        ['almuerza, almuerzan', 'she has lunch, they have lunch'],
+        ['vuelve a casa, vuelven a casa', 'she comes home, they come home'],
+        ['hace los deberes, hacen los deberes', 'she does her homework, they do their homework'],
+        ['juega, juegan', 'she plays, they play'],
+        ['lee, leen', 'she reads, they read'],
+        ['ve la tele, ven la tele', 'she watches TV, they watch TV'],
+        ['queda con amigas, quedan con amigas', 'she meets up with friends, they meet up with friends'],
+        ['cena, cenan', 'she has dinner, they have dinner'],
+        ['se lava los dientes, se lavan los dientes', 'she brushes her teeth, they brush their teeth'],
+        ['se acuesta, se acuestan', 'she goes to bed, they go to bed'],
+      ] },
+      { title: 'When', items: [
+        ['entre semana', 'on weekdays'],
+        ['los fines de semana', 'on weekends'],
+        ['todos los días', 'every day'],
+        ['a las siete y media', 'at seven thirty'],
+        ['sobre las ocho', 'around eight'],
+        ['después de la escuela', 'after school'],
+        ['antes de cenar', 'before dinner'],
+      ] },
+      { title: 'Linking', items: [
+        ['primero', 'first'],
+        ['luego', 'then'],
+        ['más tarde', 'later'],
+        ['por último', 'finally'],
+        ['mientras', 'while'],
+        ['en cambio', 'whereas; on the other hand'],
+      ] },
+      { title: 'Sentence starters', items: [
+        ['Entre semana, mis hijas se levantan a las…', 'On weekdays, my daughters get up at…'],
+        ['La mayor se despierta a las…, pero la menor…', 'The older one wakes up at…, but the younger one…'],
+        ['Después de la escuela, les gusta…', 'After school, they like to…'],
+        ['Las dos suelen…', 'They both usually…'],
+        ['Por la noche, se ponen a…', 'At night, they start…'],
+      ] },
+      { title: 'Example: Ana’s day', items: [
+        ['Ana se despierta a las siete y se viste.', 'Ana wakes up at seven and gets dressed.'],
+        ['Primero desayuna y luego va a la escuela.', 'First she has breakfast, and then she goes to school.'],
+        ['Vuelve a casa sobre las tres y hace los deberes.', 'She comes home around three and does her homework.'],
+        ['Antes de cenar, juega con su perro.', 'Before dinner, she plays with her dog.'],
+        ['Por último, lee un poco y se acuesta a las nueve.', 'Finally, she reads a little and goes to bed at nine.'],
+      ] },
+    ],
+  },
+];
 
 // Books the user is reading in Spanish (Reading page). Each book's words join vocabulary,
 // flashcards and the quiz as their own deck; passages get audio.
@@ -2064,9 +2131,9 @@ const GROUPS = {
   reference: [['verbs', 'Verbs'], ['grammar', 'Grammar']],
   more: [['topics', 'Topics'], ['reading', 'Reading'], ['notes', 'Notes'], ['watch', 'Watch']],
 };
-const groupOf = v => v === 'homework' ? 'today' : Object.keys(GROUPS).find(g => GROUPS[g].some(([k]) => k === v));
+const groupOf = v => HELP.some(h => h.id === v) ? 'today' : Object.keys(GROUPS).find(g => GROUPS[g].some(([k]) => k === v));
 let current = null, lessonId = LATEST.id;
-// a hash is a group (#speak opens its first page), a page (#quiz), a lesson (#l5) or the homework help page
+// a hash is a group (#speak opens its first page), a page (#quiz), a lesson (#l5) or a homework help page
 function go(hash) {
   let tab = hash;
   if (LESSONS.some(l => l.id === hash)) { lessonId = hash; tab = 'today'; }
@@ -2079,8 +2146,10 @@ function go(hash) {
   current = tab;
   if (loopText) speak(null);
   if (tab === 'today') renderToday();
+  const help = HELP.find(h => h.id === tab);
+  if (help) renderHelp(help);
   const g = groupOf(tab);
-  document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + tab);
+  document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + (help ? 'homework' : tab));
   document.querySelectorAll('.tab').forEach(a => a.setAttribute('aria-current', a.dataset.tab === g ? 'page' : 'false'));
   $('#subnav').hidden = GROUPS[g].length < 2;
   $('#subnav').innerHTML = GROUPS[g].map(([k, t]) => `<a href="#${k}" aria-current="${k === tab ? 'page' : 'false'}">${t}</a>`).join('');
@@ -2140,7 +2209,7 @@ function lessonSteps(l) {
   const gram = (l.grammar || []).map(id => GRAMMAR.find(g => g.id === id)).filter(Boolean);
   const latest = l === LATEST;
   const own = (l.homework ? l.homework.tasks : []).map((t, i) => hwKey(l.id + ':' + i));
-  const hw = [...new Set(latest ? [...hwDue(), ...own] : own)];
+  const hw = [...new Set(latest ? [...own, ...hwDue()] : own)];
   const out = [{ id: 'say', title: 'Say it', sub: `${say.length} ${main.length ? 'sentences' : 'phrases'}`, body: `
     ${sayList(say)}
     ${main.length && phrases.length ? `<details class="more" data-more="${l.id}:phrases"><summary>Expressions · ${phrases.length}</summary>${sayList(phrases)}</details>` : ''}
@@ -2243,12 +2312,12 @@ function notesAction(d, btn) {
   const text = notes.map(n => `${n.d}: ${n.t}`).join('\n\n');
   navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy all', 1500); }).catch(() => {});
 }
-function renderHelp() {
+function renderHelp(help) {
   $('#hw-back').innerHTML = ICON.prev + 'Today';
-  $('#hw-title').textContent = HELP.title;
-  $('#hw-list').innerHTML = HELP.sections.map((x, i) => `<h2${i ? '' : ' class="first"'}>${x.title}</h2>
+  $('#hw-title').textContent = help.title;
+  $('#hw-list').innerHTML = help.sections.map((x, i) => `<h2${i ? '' : ' class="first"'}>${x.title}</h2>
     <div class="panel" style="padding: 8px 20px"><ul class="ex">${x.items.map(([es, en]) => `<li>${sayBtn(es)}<div><div class="es">${es}</div><div class="en">${en}</div></div></li>`).join('')}</ul></div>`).join('')
-    + `<h2>Topics</h2><div class="panel" style="padding: 8px 20px"><div class="link-list">${HELP.topics.map(id => GRAMMAR.find(g => g.id === id)).map(g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`).join('')}</div></div>`;
+    + `<h2>Topics</h2><div class="panel" style="padding: 8px 20px"><div class="link-list">${help.topics.map(id => GRAMMAR.find(g => g.id === id)).map(g => `<a class="link-row" href="${g.verbs ? '#verbs' : '#grammar'}" data-open="${g.id}">${ICON.next}<span>${g.en}</span></a>`).join('')}</div></div>`;
 }
 function renderReading() {
   $('#r-list').innerHTML = BOOKS.length ? BOOKS.map(b => {
@@ -2879,7 +2948,6 @@ renderVocab();
 renderBook();
 renderNatural();
 renderReading();
-renderHelp();
 renderNotes();
 fcBuild();
 quizSetup();
