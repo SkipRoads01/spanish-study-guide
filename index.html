@@ -953,6 +953,28 @@ const LESSONS = [
       { title: 'Antes y ahora: activities (PDF) — VideoEle', file: 'https://videoele.com/Archivos/B1_Antes-ahora-actividad.pdf' },
     ],
   },
+  {
+    id: 'l7', n: 7, date: '2026-12-14', minutes: 60, title: 'Experiencias y cambios',
+    words: [
+      { es: 'teología', art: 'la', en: 'theology' },
+      { es: 'religión', art: 'la', en: 'religion' },
+      { es: 'iglesia', art: 'la', en: 'church' },
+      { es: 'raíces', art: 'las', en: 'roots' },
+      { es: 'tráfico', art: 'el', en: 'traffic' },
+      { es: 'circulación', art: 'la', en: 'flow of traffic; circulation' },
+      { es: 'soterrado', en: 'underground; buried' },
+      { es: 'tratar de', pos: 'verb', en: 'to try to' },
+      { es: 'interesarse en', pos: 'verb', en: 'to be interested in' },
+      { es: 'desde entonces', kind: 'phrase', en: 'since then' },
+      { es: 'he estado yendo', kind: 'phrase', en: 'I have been going' },
+      { es: 'me interesa la teología', kind: 'phrase', en: 'theology interests me' },
+      { es: 'estoy interesado en la teología', kind: 'phrase', en: 'I’m interested in theology' },
+      { es: 'llevé a mis hijas a la escuela', kind: 'phrase', en: 'I took my daughters to school' },
+      { es: 'sobre hielo', kind: 'phrase', en: 'on ice' },
+    ],
+    grammar: ['pretimp', 'estadohaciendo', 'interesar', 'llevara', 'antesahora', 'preterito', 'imperfecto', 'continuo', 'perfecto'],
+    materials: [],
+  },
 ];
 
 // Phrases to repeat aloud over and over (Practice page): [spanish, english]. Loop plays with a pause to repeat.
@@ -1608,6 +1630,53 @@ const GRAMMAR = [
     ],
   },
   {
+    id: 'pretimp', verbs: 'tense', es: 'Pretérito o imperfecto', en: 'Preterite or imperfect: what happened, how it was',
+    rule: '<strong>Preterite</strong>: what happened, finished. <strong>Imperfect</strong>: how things were, what used to happen, what was going on.',
+    tables: [{
+      head: ['', 'Preterite', 'Imperfect'],
+      rows: [
+        ['visitar (yo)', 'visit<span class="hl">é</span>', 'visit<span class="hl">aba</span>'],
+        ['ir (yo)', '<span class="hl">fui</span>', '<span class="hl">iba</span>'],
+        ['haber (there was)', '<span class="hl">hubo</span>', 'hab<span class="hl">ía</span>'],
+        ['parecer (it seemed)', 'pareci<span class="hl">ó</span>', 'parec<span class="hl">ía</span>'],
+      ],
+    }],
+    examples: [
+      ['Visité el museo, pero parecía cerrado.', 'I visited the museum, but it seemed closed.'],
+      ['Iba a la iglesia cuando empezó a nevar.', 'I was on my way to church when it started to snow.'],
+      ['Antes iba en tren, pero un día compré un coche.', 'I used to go by train, but one day I bought a car.'],
+      ['Ayer hubo un accidente porque había mucho tráfico.', 'There was an accident yesterday because there was a lot of traffic.'],
+    ],
+  },
+  {
+    id: 'estadohaciendo', verbs: 'tense', es: 'He estado + gerundio', en: 'Have been doing',
+    rule: '<strong>he, has, ha, hemos, han</strong> + <strong>estado</strong> + gerund. <em>ir → yendo</em>.',
+    examples: [
+      ['He estado yendo al gimnasio esta semana.', 'I’ve been going to the gym this week.'],
+      ['¿Qué has estado haciendo?', 'What have you been doing?'],
+      ['Hemos estado estudiando español.', 'We’ve been studying Spanish.'],
+    ],
+  },
+  {
+    id: 'interesar', verbs: 'like', es: 'Interesar, interesarse en', en: 'Interesar: what interests you',
+    rule: '<strong>Interesar</strong> works like <strong>gustar</strong>: <em>me interesa</em> + one thing, <em>me interesan</em> + plural. Or <strong>estar interesado / interesada en</strong>.',
+    examples: [
+      ['Me interesa la historia.', 'History interests me.'],
+      ['Me interesan las religiones del mundo.', 'The world’s religions interest me.'],
+      ['¿Te interesa la teología?', 'Are you interested in theology?'],
+      ['Mi hermana está interesada en la psicología.', 'My sister is interested in psychology.'],
+    ],
+  },
+  {
+    id: 'llevara', es: 'Llevar a alguien a un lugar', en: 'Llevar: taking someone somewhere',
+    rule: '<strong>llevar a</strong> + person + <strong>a</strong> + place. <em>a + el = al</em>.',
+    examples: [
+      ['Llevé a mi hermano al aeropuerto esta mañana.', 'I took my brother to the airport this morning.'],
+      ['Antes llevaba a mis hijas a la escuela en coche.', 'I used to drive my daughters to school.'],
+      ['¿Me llevas a la estación?', 'Can you take me to the station?'],
+    ],
+  },
+  {
     id: 'antesahora', es: 'Antes… pero ahora…', en: 'Before and now',
     rule: '<strong>Antes</strong> + imperfect, <strong>pero ahora</strong> + present.',
     examples: [
@@ -1850,14 +1919,14 @@ const TOPICS = [
     'despertarse', 'levantarse', 'ducharse', 'vestirse', 'cambiarse', 'desayunar', 'almorzar', 'merendar', 'cenar', 'acostarse', 'relajarse', 'descansar', 'soler', 'siesta', 'tomar una siesta', 'bagel', 'queso crema', 'barrita',
     'por la mañana', 'por la tarde', 'por la noche', 'nada más levantarme', 'justo a tiempo', 'saco la basura', 'saco al perro a pasear', 'le doy la comida a mi perro', 'me pongo a leer un libro', 'me pongo a ver la tele', 'luego me relajo un poco', 'me voy a la cama',
     'Yo me despierto, yo me levanto.', 'Yo me visto.', 'Me acuesto a las diez, pero leo hasta las doce.', 'Suelo desayunar a las siete.', '¿A qué hora sueles cenar?'] },
-  { id: 'antes', title: 'Before and now', grammar: ['imperfecto', 'antesahora', 'seguirdejar', 'preterito', 'hace'], items: [
-    'antes…, pero ahora…', 'en la actualidad', 'La ciudad sigue creciendo.', 'El tren dejó de pasar por la calle.', 'Dejé de trabajar en una oficina.', 'No es una fábrica, sino una biblioteca.', 'solía', '¡qué cambio!', 'hace tres semanas',
+  { id: 'antes', title: 'Before and now', grammar: ['pretimp', 'imperfecto', 'antesahora', 'seguirdejar', 'preterito', 'hace'], items: [
+    'antes…, pero ahora…', 'en la actualidad', 'desde entonces', 'Antes iba en tren, pero un día compré un coche.', 'La ciudad sigue creciendo.', 'El tren dejó de pasar por la calle.', 'Dejé de trabajar en una oficina.', 'No es una fábrica, sino una biblioteca.', 'solía', '¡qué cambio!', 'hace tres semanas',
     'Antes tenía muchas reuniones, pero ahora no tengo nada.', 'Antes trabajaba en una oficina, pero ahora trabajo desde casa.', 'Antes tenía poco tiempo, pero ahora estoy más tranquilo.', 'Antes me levantaba a las seis.', 'Después del trabajo, me cambiaba de ropa.', 'Pasaba por el parque cuando empezó a llover.', 'Sí, no sé qué día fue, porque fue un día de vacaciones.'] },
   { id: 'trabajo', title: 'Work and career', grammar: ['preterito', 'tenerque', 'poco', 'antesahora'], items: [
     '¿a qué te dedicas?', 'dedicarse', 'trabajo', 'cambio de profesión', 'retos', 'psicoterapeuta', 'psicoterapia', 'fisioterapia', 'máster', 'doctorado', 'beca', 'pasantía', 'reunión', 'tema', 'organizado', 'antes de ir a trabajar',
     'Trabajé en finanzas durante quince años.', 'De mi vida actual me gusta mi cambio de profesión y los nuevos retos que ello supone.', 'Hoy tengo pocas reuniones.'] },
-  { id: 'familia', title: 'Family', grammar: ['edad', 'gustar', 'irbien', 'reflexivos'], items: [
-    'hijas', 'nombre', 'llevar', 'quedar con', 'les va muy bien', 'le va bien', 'llevo a mis hijas a la escuela',
+  { id: 'familia', title: 'Family', grammar: ['edad', 'gustar', 'irbien', 'llevara', 'reflexivos'], items: [
+    'hijas', 'nombre', 'llevar', 'quedar con', 'les va muy bien', 'le va bien', 'llevo a mis hijas a la escuela', 'llevé a mis hijas a la escuela',
     'Lila tiene nueve años y Ada tiene trece años.', 'A mis hijas les gusta nadar.', 'A Lila le gusta jugar en la playa.', 'A Lila le va bien en la escuela.', 'Les va muy bien, la verdad.', 'Mis hijas suelen levantarse tarde.', 'Todos los días se despierta con mi esposa.', 'Ella no queda con amigos.'] },
   { id: 'tiempo', title: 'Weather and where I live', grammar: ['tiempo', 'conectores'], items: [
     'hace frío', 'hace calor', 'hace veinte grados', 'está nublado', 'está soleado', 'está lloviendo', 'llueve', 'nieva', 'lluvioso', 'temperatura', 'grados', 'hielo', 'mar', 'playa', 'pueblo',
@@ -1865,6 +1934,12 @@ const TOPICS = [
   { id: 'gustos', title: 'Likes and free time', grammar: ['gustar', 'comparativos', 'conectores'], items: [
     'me gusta mucho', 'me gusta bastante', 'no me gusta nada', 'nos gusta', 'muchísimo', 'hacer deporte', 'salir de marcha', 'me encuentro con mis amigos', 'documental', 'torneo', 'sevillanas', 'vacaciones',
     'Me gustan las películas españolas.', 'Me gustan el chino, el español y el inglés.', 'Juego béisbol y mis amigos hablan español en la liga.', 'Jugué un poco al hockey sobre hielo.', 'Por la noche prefiero estudiar.'] },
+  { id: 'ciudad', title: 'City and traffic', grammar: ['pretimp', 'seguirdejar'], items: [
+    'tráfico', 'circulación', 'vehículo', 'túnel', 'soterrado', 'humo', 'chimenea', 'entorno', 'derribar', 'sustituir',
+    'Ayer hubo un accidente porque había mucho tráfico.', 'La ciudad sigue creciendo.', 'El tren dejó de pasar por la calle.', 'No es una fábrica, sino una biblioteca.'] },
+  { id: 'religion', title: 'Religion and interests', grammar: ['interesar'], items: [
+    'teología', 'religión', 'iglesia', 'raíces', 'interesarse en', 'me interesa la teología', 'estoy interesado en la teología',
+    '¿Te interesa la teología?', 'Me interesan las religiones del mundo.', 'Iba a la iglesia cuando empezó a nevar.'] },
   { id: 'charla', title: 'Keeping a conversation going', grammar: ['irbien', 'cortesia', 'conectores'], items: [
     '¿cómo te va?', '¿cómo va todo?', 'me va bien', 'te va a ir muy bien', '¡no me digas!', '¡anda!', '¡vaya!', 'la verdad es que…', 'claro que sí', 'vale', 'no te preocupes', 'depende del día', 'a mí también', 'a mí tampoco', 'por tanto', 'Un poco cansado.'] },
 ];
@@ -2061,14 +2136,14 @@ function lessonSteps(l) {
   const ws = ALL.filter(w => w.lesson === l.id);
   const natural = ws.filter(w => w.natural).map(plain), fixes = (l.corrections || []).map(([, fix, why, en]) => [fix, en, why]);
   const phrases = ws.filter(w => w.kind === 'phrase' && !w.natural).map(plain), words = ws.filter(w => w.kind === 'word');
-  const say = [...natural, ...fixes];
+  const main = [...natural, ...fixes], say = main.length ? main : phrases;
   const gram = (l.grammar || []).map(id => GRAMMAR.find(g => g.id === id)).filter(Boolean);
   const latest = l === LATEST;
   const own = (l.homework ? l.homework.tasks : []).map((t, i) => hwKey(l.id + ':' + i));
   const hw = [...new Set(latest ? [...hwDue(), ...own] : own)];
-  const out = [{ id: 'say', title: 'Say it', sub: `${say.length} sentences`, body: `
+  const out = [{ id: 'say', title: 'Say it', sub: `${say.length} ${main.length ? 'sentences' : 'phrases'}`, body: `
     ${sayList(say)}
-    ${phrases.length ? `<details class="more" data-more="${l.id}:phrases"><summary>Expressions · ${phrases.length}</summary>${sayList(phrases)}</details>` : ''}
+    ${main.length && phrases.length ? `<details class="more" data-more="${l.id}:phrases"><summary>Expressions · ${phrases.length}</summary>${sayList(phrases)}</details>` : ''}
     ${(l.notes || []).length ? `<details class="more" data-more="${l.id}:notes"><summary>Class notes · ${l.notes.length}</summary>${sayList(l.notes)}</details>` : ''}
     <div class="lesson-actions"><button class="btn primary" data-drill="${l.id}">Speaking</button></div>` },
   { id: 'words', title: 'Words', sub: `${ws.filter(w => learned.has(w.es)).length} of ${ws.length} learned`, body: `
