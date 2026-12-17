@@ -146,6 +146,15 @@
   .notes-list { margin: 0; padding-left: 18px; color: var(--text); font-size: 15px; line-height: 1.5; }
   .notes-list li + li { margin-top: 4px; }
   .lesson-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  .course-week { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .course-week:first-of-type { border-top: 0; }
+  .course-week .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+  .course-week.done .n { background: var(--ok); color: var(--surface); }
+  .course-week.next .n { background: var(--accent); color: var(--surface); }
+  .course-week b { font-weight: 600; }
+  .course-week .sub, .course-goal { color: var(--muted); font-size: 14px; }
+  .course-week .link-list { margin: 6px 0 0 -12px; }
+  .course-goal { margin: 0 0 4px; }
   .eyebrow { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
   .lesson h3 { font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; margin: 2px 0 2px; }
   .meta { color: var(--muted); font-size: 14px; }
@@ -523,6 +532,11 @@
   <section class="view" id="view-corrections" hidden>
     <h1 class="sr">Corrections</h1>
     <div id="c-list"></div>
+  </section>
+
+  <section class="view" id="view-course" hidden>
+    <h1 class="sr">Course</h1>
+    <div id="co-list"></div>
   </section>
 
   <section class="view" id="view-topics" hidden>
@@ -1972,6 +1986,23 @@ const HABITS = [
 ];
 const PRACTICE_TARGET = 5;
 
+// Gisela's 8-week course plan: four parts of two topics. lessons = the lessons that covered each topic
+// (by content, not date). Each part's challenge is CHALLENGES[part index].
+const COURSE = [
+  { title: 'Getting Spanish back', goal: 'Recover the language you already know.',
+    weeks: [{ title: 'Who I am today', lang: 'soy, vivo, estudio, trabajo, tengo, quiero', lessons: ['l1', 'l2'] },
+            { title: 'My everyday life', lang: 'daily activities, frequency, questions, likes', lessons: ['l3', 'l4', 'l5'] }] },
+  { title: 'Spanish for real life', goal: 'Understand people and get things done.',
+    weeks: [{ title: 'Getting around Puerto Rico', lang: 'hay, está, necesito, busco, ¿dónde…?', lessons: [] },
+            { title: 'Restaurants and everyday encounters', lang: 'quisiera, ¿me puede…?, prices, requests', lessons: [] }] },
+  { title: 'Telling your story', goal: 'Move beyond isolated sentences.',
+    weeks: [{ title: 'Experiences and travels', lang: 'past events, common irregular verbs', lessons: ['l7'] },
+            { title: 'Changing careers', lang: 'before / now, reasons, intentions and plans', lessons: ['l6'] }] },
+  { title: 'From answers to conversations', goal: 'Become a more independent speaker.',
+    weeks: [{ title: 'Talking with other people', lang: 'opinions, clarification, reactions, reformulation', lessons: [] },
+            { title: 'Putting everything together', lang: 'integrated conversations, progress check', lessons: [] }] },
+];
+
 // Speaking challenges from the tutor's program (saved by index in es.challenges).
 const CHALLENGES = [
   'Speak about yourself for two minutes, with support but without reading.',
@@ -2129,7 +2160,7 @@ const GROUPS = {
   speak: [['drive', 'Speaking'], ['natural', 'Natural'], ['corrections', 'Corrections'], ['practice', 'Practice']],
   study: [['cards', 'Flashcards'], ['vocab', 'Vocabulary'], ['book', 'Book'], ['quiz', 'Quiz']],
   reference: [['verbs', 'Verbs'], ['grammar', 'Grammar']],
-  more: [['topics', 'Topics'], ['reading', 'Reading'], ['notes', 'Notes'], ['watch', 'Watch']],
+  more: [['course', 'Course'], ['topics', 'Topics'], ['reading', 'Reading'], ['notes', 'Notes'], ['watch', 'Watch']],
 };
 const groupOf = v => HELP.some(h => h.id === v) ? 'today' : Object.keys(GROUPS).find(g => GROUPS[g].some(([k]) => k === v));
 let current = null, lessonId = LATEST.id;
@@ -2146,6 +2177,7 @@ function go(hash) {
   current = tab;
   if (loopText) speak(null);
   if (tab === 'today') renderToday();
+  if (tab === 'course') renderCourse();
   const help = HELP.find(h => h.id === tab);
   if (help) renderHelp(help);
   const g = groupOf(tab);
@@ -2167,6 +2199,7 @@ function toggleChallenge(i) {
   challenges.has(i) ? challenges.delete(i) : challenges.add(i);
   store.set('es.challenges', [...challenges]);
   renderChallenges();
+  renderCourse();
 }
 
 /* ── Homework ── */
@@ -2256,6 +2289,28 @@ const LINES = new Map([
   ...LESSONS.flatMap(l => (l.corrections || []).map(c => [c[1], [c[1], c[3]]])),
   ...ALL.map(w => [w.es, plain(w)]),
 ]);
+function renderCourse() {
+  const weeks = COURSE.flatMap(p => p.weeks), next = weeks.find(w => !w.lessons.length);
+  const words = ids => ALL.filter(w => ids.includes(w.lesson));
+  const all = words(LESSONS.map(l => l.id));
+  $('#co-list').innerHTML = `<div class="stats">
+      <div class="stat panel"><b>${weeks.filter(w => w.lessons.length).length} of ${weeks.length}</b><span>topics covered</span></div>
+      <div class="stat panel"><b>${CHALLENGES.filter((c, i) => challenges.has(i)).length} of ${COURSE.length}</b><span>challenges done</span></div>
+      <div class="stat panel"><b>${all.filter(w => learned.has(w.es)).length} of ${all.length}</b><span>words learned</span></div>
+    </div>` + COURSE.map((p, pi) => `<h2${pi ? '' : ' class="first"'}>Part ${pi + 1} · ${p.title}</h2>
+    <div class="panel" style="padding: 14px 20px">
+      <p class="course-goal">${p.goal}</p>
+      ${p.weeks.map((w, wi) => {
+        const ws = words(w.lessons), n = pi * 2 + wi + 1;
+        return `<div class="course-week${w.lessons.length ? ' done' : w === next ? ' next' : ''}"><span class="n">${n}</span><div>
+          <b>${w.title}</b><div class="sub">${w.lang}</div>
+          ${w.lessons.length ? `<div class="sub">${ws.filter(x => learned.has(x.es)).length} of ${ws.length} words learned</div>
+          <div class="link-list">${w.lessons.map(id => LESSONS.find(l => l.id === id)).map(l => `<a class="link-row" href="#${l.id}">${ICON.next}<span>Lección ${l.n} · ${l.title}</span></a>`).join('')}</div>` : w === next ? '<div class="sub">Next</div>' : ''}
+        </div></div>`;
+      }).join('')}
+      <ul class="habits hw-rows"><li><button class="habit" data-challenge="${pi}" aria-pressed="${challenges.has(pi)}"><span class="check">${ICON.check}</span><span>${CHALLENGES[pi]}</span></button></li></ul>
+    </div>`).join('');
+}
 function renderTopics() {
   $('#t-list').innerHTML = TOPICS.map(t => `<details class="gitem panel"><summary><div class="gt"><b>${t.title}</b><span>${t.items.length} words &amp; sentences</span></div>${ICON.chev}</summary>
     <div class="gbody"><div class="lesson-actions" style="margin: 0 0 10px"><button class="btn primary" data-drill="t-${t.id}">Speaking</button><button class="btn" data-study="t-${t.id}">Flashcards</button><button class="btn" data-quiz="t-${t.id}">Quiz</button></div>
